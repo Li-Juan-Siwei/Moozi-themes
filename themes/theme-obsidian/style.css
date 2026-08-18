@@ -1,0 +1,94 @@
+/* ========== 曜石黑（仅深色） ========== */
+/* 选中该主题后 html 元素会带上 data-theme-skin="theme-obsidian" */
+/* 本主题只提供深色变体，仅在 data-theme="dark" 时生效 */
+
+[data-theme-skin="theme-obsidian"][data-theme="dark"] {
+  /* 主色调 */
+  --primary-color: #f0b23e;
+  --primary-hover: #f5c364;
+  --primary-light: #3d2f12;
+
+  /* 背景色 */
+  --bg-primary: #000000;
+  --bg-secondary: #101010;
+  --bg-tertiary: #1c1c1c;
+  --bg-hover: #161616;
+  --bg-active: #242424;
+
+  /* 文字颜色 */
+  --text-primary: #e8e8e8;
+  --text-secondary: #a8a8a8;
+  --text-tertiary: #6e6e6e;
+  --text-inverse: #000000;
+
+  /* 边框颜色 */
+  --border-color: #262626;
+  --border-color-hover: #363636;
+  --border-color-light: #1c1c1c;
+  --border-light: #1c1c1c;
+  --border-dark: #363636;
+  --app-border-color: #363636;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+
+  /* 功能色（纯黑下保持高亮） */
+  --success-color: #4ade80;
+  --warning-color: #fbbf24;
+  --error-color: #f87171;
+  --info-color: #60a5fa;
+
+  /* 标题栏 */
+  --titlebar-bg: #101010;
+  --titlebar-text: #e8e8e8;
+
+  /* 侧边栏 */
+  --sidebar-bg: #080808;
+  --sidebar-text: #e8e8e8;
+  --sidebar-border: #262626;
+
+  /* 编辑器 */
+  --editor-bg: #000000;
+  --editor-text: #e8e8e8;
+  --editor-border: #262626;
+
+  /* 卡片 */
+  --card-bg: #101010;
+  --card-border: #262626;
+  --card-hover: #161616;
+  --card-shadow: rgba(0, 0, 0, 0.5);
+  --card-shadow-hover: rgba(0, 0, 0, 0.65);
+
+  /* 按钮 */
+  --btn-primary-bg: #f0b23e;
+  --btn-primary-text: #000000;
+  --btn-secondary-bg: #1c1c1c;
+  --btn-secondary-text: #e8e8e8;
+  --btn-hover-bg: #262626;
+
+  /* 菜单/下拉框 */
+  --menu-bg: #101010;
+  --menu-border: #262626;
+  --menu-hover: #1c1c1c;
+
+  /* 输入框 */
+  --input-bg: #0a0a0a;
+  --input-border: #363636;
+  --input-text: #e8e8e8;
+  --input-placeholder: #6e6e6e;
+
+  /* 看板 */
+  --kanban-column-bg: #0d0d0d;
+  --kanban-card-bg: #161616;
+  --kanban-header-red: #381f22;
+  --kanban-header-purple: #2b2440;
+  --kanban-header-pink: #381f2b;
+  --kanban-header-blue: #1f2c40;
+  --kanban-header-green: #1f3524;
+
+  /* 滚动条 */
+  --scrollbar-thumb: #363636;
+  --scrollbar-thumb-hover: #4a4a4a;
+}

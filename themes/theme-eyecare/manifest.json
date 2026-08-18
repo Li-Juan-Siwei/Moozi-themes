@@ -1,0 +1,12 @@
+{
+  "name": "护眼豆沙",
+  "version": "1.0.0",
+  "description": "经典豆沙绿护眼色系，低亮度低刺激，编辑器如老式护眼纸，久看不累。",
+  "author": "Mozi",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 4.5c-3 0-5.5 1.9-6.8 3.5a.8.8 0 0 0 0 1c1.3 1.6 3.8 3.5 6.8 3.5s5.5-1.9 6.8-3.5a.8.8 0 0 0 0-1C13.5 6.4 11 4.5 8 4.5zM8 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm0-1.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z\"/></svg>",
+  "category": "theme",
+  "modes": ["light"],
+  "preview": {
+    "light": { "bg": "#eef7f0", "text": "#2f4636", "primary": "#3d9a5f" }
+  }
+}

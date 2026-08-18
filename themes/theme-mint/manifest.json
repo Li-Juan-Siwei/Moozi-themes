@@ -1,0 +1,13 @@
+{
+  "name": "青野",
+  "version": "1.0.0",
+  "description": "雨后青草般的清新绿色系，浅色如晨雾原野，深色如夜幕松林，长时间使用舒缓自然。",
+  "author": "Mozi Team",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M13.5 2.5c-6 0-10 4-10 9.5 0 .5.1 1 .3 1.5C4.5 9 8.5 5 12 4.5 8 6 4.5 9.5 4 14c.7.4 1.5.5 2.5.5 5 0 7-6.5 7-12z\"/></svg>",
+  "category": "theme",
+  "modes": ["light", "dark"],
+  "preview": {
+    "light": { "bg": "#f4faf6", "text": "#22392e", "primary": "#2ea86f" },
+    "dark": { "bg": "#142019", "text": "#d9ecdf", "primary": "#4cc38a" }
+  }
+}

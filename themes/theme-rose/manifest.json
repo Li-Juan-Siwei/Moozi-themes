@@ -1,0 +1,13 @@
+{
+  "name": "玫瑰佳人",
+  "version": "1.0.0",
+  "description": "优雅的玫瑰红色系，浅色如清晨花瓣带露，深色如夜色中的丝绒玫瑰，浪漫而克制。",
+  "author": "Mozi",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 14.2s-5.8-3.6-5.8-8A3.4 3.4 0 0 1 8 4.2a3.4 3.4 0 0 1 5.8 2c0 4.4-5.8 8-5.8 8z\"/></svg>",
+  "category": "theme",
+  "modes": ["light", "dark"],
+  "preview": {
+    "light": { "bg": "#fdf6f7", "text": "#4e333d", "primary": "#d4577a" },
+    "dark": { "bg": "#2b1a20", "text": "#f2dde3", "primary": "#e58aa5" }
+  }
+}

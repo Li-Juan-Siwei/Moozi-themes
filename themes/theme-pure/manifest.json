@@ -1,0 +1,13 @@
+{
+  "name": "纯净之初",
+  "version": "1.0.0",
+  "description": "黑白灰极简主义，去掉一切杂色，图标、按钮、功能色全部只留黑白灰，专注内容本身。",
+  "author": "Mozi",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"5.5\"/></svg>",
+  "category": "theme",
+  "modes": ["light", "dark"],
+  "preview": {
+    "light": { "bg": "#ffffff", "text": "#1a1a1a", "primary": "#1a1a1a" },
+    "dark": { "bg": "#141414", "text": "#f0f0f0", "primary": "#f0f0f0" }
+  }
+}

@@ -1,0 +1,94 @@
+/* ========== 糖果乐园（仅浅色） ========== */
+/* 选中该主题后 html 元素会带上 data-theme-skin="theme-candy" */
+
+/* ---------- 浅色变体：缤纷糖果 ---------- */
+[data-theme-skin="theme-candy"]:not([data-theme="dark"]) {
+  /* 主色调 */
+  --primary-color: #ff6b9d;
+  --primary-hover: #f54f88;
+  --primary-light: #ffe0ee;
+
+  /* 背景色 */
+  --bg-primary: #fffbf0;
+  --bg-secondary: #fff2d9;
+  --bg-tertiary: #ffe7c2;
+  --bg-hover: #fff3e0;
+  --bg-active: #ffe4b8;
+
+  /* 文字颜色 */
+  --text-primary: #3d2c45;
+  --text-secondary: #6f5a80;
+  --text-tertiary: #a892b8;
+  --text-inverse: #ffffff;
+
+  /* 边框颜色 */
+  --border-color: #ffd6ea;
+  --border-color-hover: #ffbcd9;
+  --border-color-light: #ffe9f3;
+  --border-light: #ffeff7;
+  --border-dark: #ff9cc4;
+  --app-border-color: #ff9cc4;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(230, 90, 150, 0.07);
+  --shadow-md: 0 2px 8px rgba(230, 90, 150, 0.11);
+  --shadow-lg: 0 4px 16px rgba(230, 90, 150, 0.15);
+
+  /* 功能色（糖果系协调） */
+  --success-color: #3fbf7f;
+  --warning-color: #ffab2e;
+  --error-color: #ff5f6b;
+  --info-color: #5fa8f5;
+
+  /* 标题栏 */
+  --titlebar-bg: #fff2d9;
+  --titlebar-text: #3d2c45;
+
+  /* 侧边栏 */
+  --sidebar-bg: #ffeff7;
+  --sidebar-text: #3d2c45;
+  --sidebar-border: #ffd6ea;
+
+  /* 编辑器 */
+  --editor-bg: #fffbf0;
+  --editor-text: #3d2c45;
+  --editor-border: #ffd6ea;
+
+  /* 卡片 */
+  --card-bg: #ffffff;
+  --card-border: #ffd6ea;
+  --card-hover: #fff4fa;
+  --card-shadow: rgba(230, 90, 150, 0.07);
+  --card-shadow-hover: rgba(230, 90, 150, 0.13);
+
+  /* 按钮 */
+  --btn-primary-bg: #ff6b9d;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #ffe0ee;
+  --btn-secondary-text: #3d2c45;
+  --btn-hover-bg: #ffe4f0;
+
+  /* 菜单/下拉框 */
+  --menu-bg: #ffffff;
+  --menu-border: #ffd6ea;
+  --menu-hover: #fff4fa;
+
+  /* 输入框 */
+  --input-bg: #ffffff;
+  --input-border: #ffbcd9;
+  --input-text: #3d2c45;
+  --input-placeholder: #a892b8;
+
+  /* 看板 */
+  --kanban-column-bg: #fff2e0;
+  --kanban-card-bg: #ffffff;
+  --kanban-header-red: #ffdfe2;
+  --kanban-header-purple: #eedffb;
+  --kanban-header-pink: #ffdcea;
+  --kanban-header-blue: #dff0fb;
+  --kanban-header-green: #dff5e4;
+
+  /* 滚动条 */
+  --scrollbar-thumb: #ffbcd9;
+  --scrollbar-thumb-hover: #ff9cc4;
+}

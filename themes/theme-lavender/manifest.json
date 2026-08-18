@@ -1,0 +1,13 @@
+{
+  "name": "紫藤",
+  "version": "1.0.0",
+  "description": "淡雅薰衣草紫，浅色轻盈通透，深色如暮光下的藤架，为界面添一抹温柔的书卷气。",
+  "author": "Mozi Team",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.6 5.6a2 2 0 1 1 2.8 2.8 2 2 0 0 1-2.8-2.8zm8.8 0a2 2 0 1 1-2.8 2.8 2 2 0 0 1 2.8-2.8zM5 12a2 2 0 1 1 2.8-2.8A2 2 0 0 1 5 12zm6 0a2 2 0 1 1-2.8-2.8A2 2 0 0 1 11 12z\"/></svg>",
+  "category": "theme",
+  "modes": ["light", "dark"],
+  "preview": {
+    "light": { "bg": "#f8f6fc", "text": "#38304f", "primary": "#8b5cf6" },
+    "dark": { "bg": "#1b1726", "text": "#e4def5", "primary": "#a78bfa" }
+  }
+}

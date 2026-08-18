@@ -1,0 +1,186 @@
+/* ========== 玫瑰佳人（浅色 + 深色） ========== */
+/* 选中该主题后 html 元素会带上 data-theme-skin="theme-rose" */
+
+/* ---------- 浅色变体：晨露玫瑰 ---------- */
+[data-theme-skin="theme-rose"]:not([data-theme="dark"]) {
+  /* 主色调 */
+  --primary-color: #d4577a;
+  --primary-hover: #c04467;
+  --primary-light: #f7dce5;
+
+  /* 背景色 */
+  --bg-primary: #fdf6f7;
+  --bg-secondary: #f8e9ec;
+  --bg-tertiary: #f3d9df;
+  --bg-hover: #f9e4e8;
+  --bg-active: #f1d0d8;
+
+  /* 文字颜色 */
+  --text-primary: #4e333d;
+  --text-secondary: #7d5a67;
+  --text-tertiary: #b08f9b;
+  --text-inverse: #ffffff;
+
+  /* 边框颜色 */
+  --border-color: #eccfd7;
+  --border-color-hover: #e0b6c2;
+  --border-color-light: #f3e0e5;
+  --border-light: #f8e9ec;
+  --border-dark: #d69daa;
+  --app-border-color: #d69daa;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(170, 70, 105, 0.07);
+  --shadow-md: 0 2px 8px rgba(170, 70, 105, 0.11);
+  --shadow-lg: 0 4px 16px rgba(170, 70, 105, 0.15);
+
+  /* 功能色（玫红系协调） */
+  --success-color: #4cb782;
+  --warning-color: #f0a944;
+  --error-color: #eb5f6b;
+  --info-color: #6a9df0;
+
+  /* 标题栏 */
+  --titlebar-bg: #f8e9ec;
+  --titlebar-text: #4e333d;
+
+  /* 侧边栏 */
+  --sidebar-bg: #fbeef1;
+  --sidebar-text: #4e333d;
+  --sidebar-border: #eccfd7;
+
+  /* 编辑器 */
+  --editor-bg: #fdf6f7;
+  --editor-text: #4e333d;
+  --editor-border: #eccfd7;
+
+  /* 卡片 */
+  --card-bg: #ffffff;
+  --card-border: #eccfd7;
+  --card-hover: #fdf0f3;
+  --card-shadow: rgba(170, 70, 105, 0.07);
+  --card-shadow-hover: rgba(170, 70, 105, 0.13);
+
+  /* 按钮 */
+  --btn-primary-bg: #d4577a;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #f7dce5;
+  --btn-secondary-text: #4e333d;
+  --btn-hover-bg: #f1d0d8;
+
+  /* 菜单/下拉框 */
+  --menu-bg: #ffffff;
+  --menu-border: #eccfd7;
+  --menu-hover: #fdf0f3;
+
+  /* 输入框 */
+  --input-bg: #ffffff;
+  --input-border: #e0b6c2;
+  --input-text: #4e333d;
+  --input-placeholder: #b08f9b;
+
+  /* 看板 */
+  --kanban-column-bg: #f9eaee;
+  --kanban-card-bg: #ffffff;
+  --kanban-header-red: #fbe2e6;
+  --kanban-header-purple: #eee4f8;
+  --kanban-header-pink: #fbdce9;
+  --kanban-header-blue: #e0ecf8;
+  --kanban-header-green: #e0f3e6;
+
+  /* 滚动条 */
+  --scrollbar-thumb: #e0b6c2;
+  --scrollbar-thumb-hover: #cf99a9;
+}
+
+/* ---------- 深色变体：丝绒夜玫瑰 ---------- */
+[data-theme-skin="theme-rose"][data-theme="dark"] {
+  /* 主色调 */
+  --primary-color: #e58aa5;
+  --primary-hover: #efa5ba;
+  --primary-light: #4d2836;
+
+  /* 背景色 */
+  --bg-primary: #2b1a20;
+  --bg-secondary: #38222b;
+  --bg-tertiary: #472b36;
+  --bg-hover: #402530;
+  --bg-active: #4d2f3c;
+
+  /* 文字颜色 */
+  --text-primary: #f2dde3;
+  --text-secondary: #d0a5b3;
+  --text-tertiary: #a37887;
+  --text-inverse: #2b1a20;
+
+  /* 边框颜色 */
+  --border-color: #54303d;
+  --border-color-hover: #694051;
+  --border-color-light: #40252e;
+  --border-light: #40252e;
+  --border-dark: #694051;
+  --app-border-color: #694051;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.55);
+
+  /* 功能色（暗色下提亮） */
+  --success-color: #6fd89e;
+  --warning-color: #f5be62;
+  --error-color: #f58a94;
+  --info-color: #93b8f5;
+
+  /* 标题栏 */
+  --titlebar-bg: #38222b;
+  --titlebar-text: #f2dde3;
+
+  /* 侧边栏 */
+  --sidebar-bg: #331f27;
+  --sidebar-text: #f2dde3;
+  --sidebar-border: #54303d;
+
+  /* 编辑器 */
+  --editor-bg: #2b1a20;
+  --editor-text: #f2dde3;
+  --editor-border: #54303d;
+
+  /* 卡片 */
+  --card-bg: #38222b;
+  --card-border: #54303d;
+  --card-hover: #402530;
+  --card-shadow: rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: rgba(0, 0, 0, 0.5);
+
+  /* 按钮 */
+  --btn-primary-bg: #e58aa5;
+  --btn-primary-text: #2b1a20;
+  --btn-secondary-bg: #472b36;
+  --btn-secondary-text: #f2dde3;
+  --btn-hover-bg: #54303d;
+
+  /* 菜单/下拉框 */
+  --menu-bg: #38222b;
+  --menu-border: #54303d;
+  --menu-hover: #40252e;
+
+  /* 输入框 */
+  --input-bg: #331f27;
+  --input-border: #694051;
+  --input-text: #f2dde3;
+  --input-placeholder: #a37887;
+
+  /* 看板 */
+  --kanban-column-bg: #301c24;
+  --kanban-card-bg: #402530;
+  --kanban-header-red: #55323b;
+  --kanban-header-purple: #443355;
+  --kanban-header-pink: #553243;
+  --kanban-header-blue: #324052;
+  --kanban-header-green: #334a3a;
+
+  /* 滚动条 */
+  --scrollbar-thumb: #694051;
+  --scrollbar-thumb-hover: #805064;
+}
