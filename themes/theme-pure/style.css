@@ -9,6 +9,11 @@
   --primary-hover: #000000;
   --primary-light: #e8e8e8;
 
+  /* 兼容别名：部分组件使用 var(--accent-color, 彩色) / var(--primary, 彩色) 带彩色兜底 */
+  --accent-color: #1a1a1a;
+  --accent-text: #ffffff;
+  --primary: #1a1a1a;
+
   /* 背景色 */
   --bg-primary: #ffffff;
   --bg-secondary: #f5f5f5;
@@ -101,6 +106,11 @@
   --primary-hover: #ffffff;
   --primary-light: #3a3a3a;
 
+  /* 兼容别名：部分组件使用 var(--accent-color, 彩色) / var(--primary, 彩色) 带彩色兜底 */
+  --accent-color: #f0f0f0;
+  --accent-text: #141414;
+  --primary: #f0f0f0;
+
   /* 背景色 */
   --bg-primary: #141414;
   --bg-secondary: #1e1e1e;
@@ -184,4 +194,1682 @@
   /* 滚动条 */
   --scrollbar-thumb: #484848;
   --scrollbar-thumb-hover: #5e5e5e;
+}
+
+/* ========== 去色补丁（浅色 + 深色通用） ========== */
+/* 以下区域的颜色由组件内联样式或 scoped 样式写死，不走 CSS 变量，
+   需要用 grayscale 滤镜或 !important 强制归为黑白灰 */
+
+/* 顶栏模块图标方块（随记/日记/白板/日程/仓库/视图/标注/智能及插件模块） */
+[data-theme-skin="theme-pure"] .center-title-bar .Inbox > :first-child {
+  filter: grayscale(1);
+}
+
+/* 左侧栏页签图标（含网页 favicon、云盘等图片型图标及写死填充色的 svg） */
+[data-theme-skin="theme-pure"] .leftbox .tab-item svg,
+[data-theme-skin="theme-pure"] .leftbox .tab-item img {
+  filter: grayscale(1);
+}
+
+/* 待办事项：分组图标与标题（逾期红等为内联颜色） */
+[data-theme-skin="theme-pure"] .schedule-sidebar .group-icon,
+[data-theme-skin="theme-pure"] .schedule-sidebar .group-label {
+  color: var(--text-secondary) !important;
+}
+
+/* 待办事项：逾期红色日期 */
+[data-theme-skin="theme-pure"] .schedule-sidebar .todo-date.is-overdue {
+  color: var(--text-tertiary) !important;
+}
+
+/* 设置/集市弹窗：写死的橙色安装按钮、蓝色保存按钮（原样式带 !important，需提高优先级） */
+html[data-theme-skin="theme-pure"] .plugin-install-btn,
+html[data-theme-skin="theme-pure"] .btn-save,
+html[data-theme-skin="theme-pure"] .btn-save-confirm,
+html[data-theme-skin="theme-pure"] .btn-sync {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .plugin-install-btn:hover:not(:disabled),
+html[data-theme-skin="theme-pure"] .btn-save:hover,
+html[data-theme-skin="theme-pure"] .btn-save-confirm:hover,
+html[data-theme-skin="theme-pure"] .btn-sync:hover:not(:disabled) {
+  background: var(--primary-hover) !important;
+}
+
+/* 设置弹窗：云同步状态图标（内联橙色/蓝色） */
+html[data-theme-skin="theme-pure"] .sync-status-header .pi {
+  color: var(--text-primary) !important;
+}
+
+/* 账单模块：写死的橙色按钮/选中态/图表 */
+html[data-theme-skin="theme-pure"] .mp-m.active,
+html[data-theme-skin="theme-pure"] .cat-item:hover .cat-icon,
+html[data-theme-skin="theme-pure"] .asset-entry-type,
+html[data-theme-skin="theme-pure"] .budget-set-btn,
+html[data-theme-skin="theme-pure"] .stats-range button.active,
+html[data-theme-skin="theme-pure"] .btn-add {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .ring-val,
+html[data-theme-skin="theme-pure"] .chart-line,
+html[data-theme-skin="theme-pure"] .chart-dot {
+  stroke: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .dialog select:focus {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .btn-del {
+  color: var(--text-secondary) !important;
+}
+
+/* ================================================================ */
+/* ========== 全量去色补丁：覆盖各组件写死的彩色（自动生成） ========== */
+/* ================================================================ */
+
+/* ---------- g1 ---------- */
+/* G1 leftpanel — theme-pure 硬编码颜色覆盖片段
+   扫描目录: apps/desktop/pages/components/leftpanel/（含 setting/ 子目录） */
+
+/* 来源: AccountLogin.vue — 登录输入框 focus 边框 */
+html[data-theme-skin="theme-pure"] .account-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: AccountLogin.vue / SettingsModal.vue — 发送验证码按钮（实心蓝） */
+html[data-theme-skin="theme-pure"] .send-code-btn,
+html[data-theme-skin="theme-pure"] .send-code-btn:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: AccountLogin.vue — 登录按钮可登录态（实心蓝） */
+html[data-theme-skin="theme-pure"] .login-btn.can-login,
+html[data-theme-skin="theme-pure"] .login-btn.can-login:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: AccountLogin.vue / SettingsModal.vue — 模拟登录按钮 hover 彩色边框与文字 */
+html[data-theme-skin="theme-pure"] .btn-simulate-login:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: AccountLogin.vue / SettingsModal.vue — 登录错误红字 */
+html[data-theme-skin="theme-pure"] .login-error {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: PersonalSpace.vue — 空间头像色块（实心红底白字） */
+html[data-theme-skin="theme-pure"] .space-avatar {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: PersonalSpace.vue — 路径选项 hover 蓝边框 */
+html[data-theme-skin="theme-pure"] .path-option:hover {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: PersonalSpace.vue — 确认路径按钮（实心蓝） */
+html[data-theme-skin="theme-pure"] .confirm-btn,
+html[data-theme-skin="theme-pure"] .confirm-btn:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: SpaceSetting.vue — 菜单项 active 蓝字 / danger 红字 */
+html[data-theme-skin="theme-pure"] .menu-item.active,
+html[data-theme-skin="theme-pure"] .menu-item.danger {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: SpaceSetting.vue — 头像选项选中蓝边框 / 输入框 focus 蓝边框 */
+html[data-theme-skin="theme-pure"] .avatar-option.selected,
+html[data-theme-skin="theme-pure"] .form-group input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: SpaceSetting.vue — 移除空间按钮红字（弱化） */
+html[data-theme-skin="theme-pure"] .remove-space-btn {
+  color: var(--text-secondary) !important;
+}
+
+/* 来源: SpaceSetting.vue — 删除警告橙色文字（弱化提示） */
+html[data-theme-skin="theme-pure"] .warning-text {
+  color: var(--text-tertiary) !important;
+}
+
+/* 来源: SpaceSetting.vue — 主按钮（蓝）与危险按钮（红），含 hover/disabled */
+html[data-theme-skin="theme-pure"] .btn-primary,
+html[data-theme-skin="theme-pure"] .btn-primary:hover:not(:disabled),
+html[data-theme-skin="theme-pure"] .btn-primary:disabled,
+html[data-theme-skin="theme-pure"] .btn-danger,
+html[data-theme-skin="theme-pure"] .btn-danger:hover:not(:disabled) {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: Tabs.vue — 右键菜单 danger 红字（图标已由 filter 处理，跳过） */
+html[data-theme-skin="theme-pure"] .menu-item.danger {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: webReaderCardMenu.vue — 卡片菜单 danger 红字及 hover 红色浅底 */
+html[data-theme-skin="theme-pure"] .menu-item.danger {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .menu-item.danger:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* 来源: webReader.vue / WebReaderFolderTree.vue — 下拉菜单删除项红字及 hover 红色浅底 */
+html[data-theme-skin="theme-pure"] .collection-dropdown-menu .dropdown-item.delete,
+html[data-theme-skin="theme-pure"] .tag-group-dropdown-menu .dropdown-item.delete,
+html[data-theme-skin="theme-pure"] .tag-dropdown-menu .dropdown-item.delete,
+html[data-theme-skin="theme-pure"] .dropdown-item.delete {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .collection-dropdown-menu .dropdown-item.delete:hover,
+html[data-theme-skin="theme-pure"] .tag-group-dropdown-menu .dropdown-item.delete:hover,
+html[data-theme-skin="theme-pure"] .tag-dropdown-menu .dropdown-item.delete:hover,
+html[data-theme-skin="theme-pure"] .dropdown-item.delete:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* 来源: webReaderMain.vue — 收藏按钮已收藏态红色图标 */
+html[data-theme-skin="theme-pure"] .action-btn.favorite-btn.favorited {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: webReaderMain.vue — 高亮色清除按钮的红色 X（含 hover） */
+html[data-theme-skin="theme-pure"] .color-btn.clear-btn .clear-x::before,
+html[data-theme-skin="theme-pure"] .color-btn.clear-btn .clear-x::after,
+html[data-theme-skin="theme-pure"] .color-btn.clear-btn:hover .clear-x::before,
+html[data-theme-skin="theme-pure"] .color-btn.clear-btn:hover .clear-x::after {
+  background-color: var(--text-primary) !important;
+}
+
+/* 来源: webReaderMain.vue — 图片预览关闭按钮（实心红） */
+html[data-theme-skin="theme-pure"] .preview-btn-close,
+html[data-theme-skin="theme-pure"] .preview-btn-close:hover {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: SettingsModal.vue — 单选框选中圆点与边框（两处 radio 块，选择器相同已合并） */
+html[data-theme-skin="theme-pure"] .radio-circle::after {
+  background: var(--btn-primary-bg) !important;
+}
+html[data-theme-skin="theme-pure"] .radio-item input[type="radio"]:checked + .radio-circle {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: SettingsModal.vue — 模块勾选框选中/拖拽蓝边框、勾选图标蓝字 */
+html[data-theme-skin="theme-pure"] .module-checkbox-item.checked,
+html[data-theme-skin="theme-pure"] .module-checkbox-item.dragging {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .module-check-icon.checked {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: SettingsModal.vue — 各类输入框/下拉 focus 蓝边框（多处合并） */
+html[data-theme-skin="theme-pure"] .setting-item input[type="text"]:focus,
+html[data-theme-skin="theme-pure"] .setting-item input[type="email"]:focus,
+html[data-theme-skin="theme-pure"] .setting-item input[type="number"]:focus,
+html[data-theme-skin="theme-pure"] .setting-item select:focus,
+html[data-theme-skin="theme-pure"] .ai-config-section .setting-item input[type="password"]:focus,
+html[data-theme-skin="theme-pure"] .setting-control input[type="number"]:focus,
+html[data-theme-skin="theme-pure"] .setting-control select:focus,
+html[data-theme-skin="theme-pure"] .setting-control input[type="time"]:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: SettingsModal.vue — 绑定按钮（实心蓝） */
+html[data-theme-skin="theme-pure"] .btn-link,
+html[data-theme-skin="theme-pure"] .btn-link:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: SettingsModal.vue — AI 模型 tab 选中态（实心蓝底蓝边） */
+html[data-theme-skin="theme-pure"] .model-tab-btn.active {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: SettingsModal.vue — 切换码确认按钮激活态（实心蓝） */
+html[data-theme-skin="theme-pure"] .btn-confirm-active,
+html[data-theme-skin="theme-pure"] .btn-confirm-active:hover,
+html[data-theme-skin="theme-pure"] .btn-confirm-toggle.btn-confirm-active,
+html[data-theme-skin="theme-pure"] .btn-confirm-toggle.btn-confirm-active:hover {
+  background: var(--btn-primary-bg) !important;
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: SettingsModal.vue — 当前设备标签蓝字 / 当前设备卡片蓝边浅蓝底 */
+html[data-theme-skin="theme-pure"] .current-tag {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .device-item.current-device {
+  border-color: var(--border-color-hover) !important;
+  background: var(--bg-active) !important;
+}
+
+/* 来源: SettingsModal.vue — 设备退出按钮 hover 红边红字 */
+html[data-theme-skin="theme-pure"] .btn-device-logout:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: SettingsModal.vue — 开关滑块选中态（实心蓝） */
+html[data-theme-skin="theme-pure"] input:checked + .slider {
+  background-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: SettingsModal.vue — 同步消息浅蓝底 / 错误浅红底红字（彩色半透明遮罩转灰） */
+html[data-theme-skin="theme-pure"] .sync-message {
+  background: rgba(128, 128, 128, 0.2) !important;
+}
+html[data-theme-skin="theme-pure"] .sync-message.error {
+  background: rgba(128, 128, 128, 0.2) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: SettingsModal.vue — 退出登录 secondary 按钮 hover 红边红字 */
+html[data-theme-skin="theme-pure"] .btn-secondary:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: SettingsModal.vue — 插件卸载按钮红字红边及 hover 浅红底（源样式带 !important，靠加载顺序与更高优先级覆盖） */
+html[data-theme-skin="theme-pure"] .plugin-uninstall-btn {
+  color: var(--text-primary) !important;
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .plugin-uninstall-btn:hover {
+  background: var(--bg-hover) !important;
+  border-color: var(--border-color-hover) !important;
+}
+
+/* ==================== 以下为跳过/无法覆盖项说明 ====================
+
+【按任务要求跳过】SettingsModal.vue:
+  - .plugin-install-btn / .btn-save / .btn-save-confirm / .btn-sync / .sync-status-header .pi
+    （含内联 style 的 #ff6a00、#00bfff、#0078d4 三个 pi-cloud 云图标，均属 .sync-status-header .pi）
+  - .theme-preview-block 主题预览色块（保留彩色）
+
+【死代码跳过】（CSS 存在但 template 中无对应类名）:
+  - Add.vue .tag-new（浅蓝底蓝字标签，模板未使用）
+  - SettingsModal.vue .btn-verify-active、.save-dialog-code strong、.login-btn(.can-login/.logged-in)、
+    .btn-simulate-login（SettingsModal 内模板未使用；AccountLogin 中的同名类已覆盖）
+
+【var(--accent-color, #1976d2) 等带彩色兜底的 var() 声明，按排除规范跳过】:
+  - webReader.vue: .tag-item.visible、.dialog-input:focus、.dialog-btn.confirm
+  - WebReaderFolderTree.vue: .folder-header.active、.folder-header.drag-over、.folder-name-input
+  - webReaderMain.vue: .move-folder-item.active
+  若主题未定义 --accent-color/--accent-text，这些位置仍会显示蓝色兜底值，需主题侧补变量。
+
+【用户内容颜色，按排除规范不覆盖】:
+  - webReaderMain.vue 高亮色板 JS 配置（653-659 行 colors 数组、1099-1105 行 colorMap）
+    及对应 .highlight-yellow/red/orange/green/blue/purple/pink 样式（2752-2758 行）——用户高亮颜色
+
+【JS 动态生成/无稳定类名，无法用 CSS 覆盖】:
+  - SettingsModal.vue 555 行：OneDrive 设备码 div 内联 style color:#0078d4（无类名，
+    位于 .sync-status-card 内的裸 div，无安全选择器可定位）
+*/
+
+/* ---------- g2 ---------- */
+/* G2 editor 根层 — theme-pure 覆盖片段 */
+
+/* 来源: apps/desktop/pages/components/editor/EmojiPickerPopup.vue — 分类按钮选中态（#1890ff 蓝底白字） */
+html[data-theme-skin="theme-pure"] .category-btn.active {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/EmojiPickerPopup.vue — 表情项 hover 浅蓝底（#f0f7ff） */
+html[data-theme-skin="theme-pure"] .emoji-btn:hover {
+  background: var(--bg-hover) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/EmojiPickerPopup.vue — 键盘选中表情蓝底（#1890ff） */
+html[data-theme-skin="theme-pure"] .emoji-btn.selected {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/SlashMenu.vue — 选中项浅蓝底（#eff6ff / 暗色 #1e3a5f） */
+html[data-theme-skin="theme-pure"] .slash-menu-item.selected {
+  background: var(--bg-active) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/SlashMenu.vue — 选中项标题/图标蓝色强调文字（#2563eb / #60a5fa） */
+html[data-theme-skin="theme-pure"] .slash-menu-item.selected .slash-menu-item-title,
+html[data-theme-skin="theme-pure"] .slash-menu-item.selected .slash-menu-item-icon {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/SlashMenu.vue — 选中项图标浅蓝底（#dbeafe / 暗色 #1e40af） */
+html[data-theme-skin="theme-pure"] .slash-menu-item.selected .slash-menu-item-icon {
+  background: var(--bg-active) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/TiptapEditor.vue — 拖拽落点指示条（JS 创建 .drop-cursor 元素，内联 #3b82f6，!important 可压过） */
+html[data-theme-skin="theme-pure"] .drop-cursor {
+  background: var(--btn-primary-bg) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/editorHorizontalToolbar.vue — 工具按钮激活态蓝色文字（#2563eb / 暗色 #5ba8ff），底为灰不动 */
+html[data-theme-skin="theme-pure"] .toolbar-btn.active {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 模式/筛选/取消按钮 hover 蓝色文字与边框（#40a9ff / 暗色 #4a9eff） */
+html[data-theme-skin="theme-pure"] .mode-btn:hover,
+html[data-theme-skin="theme-pure"] .filter-btn:hover,
+html[data-theme-skin="theme-pure"] .cancel-btn:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 模式按钮选中态（#1890ff 蓝底白字） */
+html[data-theme-skin="theme-pure"] .mode-btn.active {
+  background: var(--btn-primary-bg) !important;
+  border-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 清空按钮 hover 红色文字（#ff4d4f / 暗色 #ff6b6b） */
+html[data-theme-skin="theme-pure"] .clear-btn:hover {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 日期时间输入框 focus 蓝边框（#40a9ff / 暗色 #4a9eff） */
+html[data-theme-skin="theme-pure"] .datetime-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 行内加号按钮蓝底（#1890ff） */
+html[data-theme-skin="theme-pure"] .add-time-inline-btn {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 加号按钮 hover 浅蓝（#40a9ff / 暗色 #4a9eff） */
+html[data-theme-skin="theme-pure"] .add-time-inline-btn:hover {
+  background: var(--btn-hover-bg) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 行内删除按钮红底（#ff4d4f / hover #ff7875） */
+html[data-theme-skin="theme-pure"] .remove-time-inline-btn,
+html[data-theme-skin="theme-pure"] .remove-time-inline-btn:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 年/月/周/日/时间选择器底部确定按钮蓝底（#1890ff） */
+html[data-theme-skin="theme-pure"] .year-selector-footer button:last-child,
+html[data-theme-skin="theme-pure"] .month-selector-footer button:last-child,
+html[data-theme-skin="theme-pure"] .week-selector-footer button:last-child,
+html[data-theme-skin="theme-pure"] .day-selector-footer button:last-child,
+html[data-theme-skin="theme-pure"] .time-selector-footer button:last-child {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 弹窗确定按钮蓝底（#1976d2，hover #1565c0） */
+html[data-theme-skin="theme-pure"] .confirm-btn {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 确定按钮 hover（#1565c0） */
+html[data-theme-skin="theme-pure"] .confirm-btn:hover {
+  background-color: var(--btn-hover-bg) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/dateSelector.vue — 分组/分栏下拉选中项蓝字浅蓝底（#1890ff/#e6f7ff，暗色 #4a9eff/#1a3a5c） */
+html[data-theme-skin="theme-pure"] .group-menu-item.active,
+html[data-theme-skin="theme-pure"] .column-menu-item.active {
+  color: var(--text-primary) !important;
+  background: var(--bg-active) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/components/VideoNode.vue — 视频工具栏"已入仓"绿色按钮（rgba(34,197,94,0.8)） */
+html[data-theme-skin="theme-pure"] .video-toolbar button.in-warehouse,
+html[data-theme-skin="theme-pure"] .video-toolbar button.in-warehouse:hover {
+  background: var(--btn-primary-bg) !important;
+}
+
+/* 来源: apps/desktop/pages/components/editor/components/VideoNode.vue — 视频拖拽调整条 hover 蓝色半透明（rgba(59,130,246,0.8)） */
+html[data-theme-skin="theme-pure"] .resize-handle-wrapper:hover .resize-handle-bar {
+  background: rgba(128, 128, 128, 0.8) !important;
+}
+
+/* ============================================================
+   无法用 CSS 覆盖的 JS 动态颜色（仅记录，不写规则）
+   ============================================================
+   - apps/desktop/pages/components/editor/TiptapEditor.vue:1789
+     localStorage 'editor-last-highlight-color' 默认值 '#FCD34D' —— 编辑器正文高亮色，属用户内容，跳过。
+   - apps/desktop/pages/components/editor/TiptapEditor.vue:2145
+     handleScrollToTask 给待办元素临时设置 el.style.backgroundColor = 'rgba(64,169,255,0.22)' ——
+     瞬时内联闪烁高亮，元素本身背景可能承载用户内容，无法用 CSS 选择性覆盖。
+   - apps/desktop/pages/components/editor/TiptapEditor.vue:421 附近
+     .drop-cursor 的 box-shadow: 0 0 4px rgba(59,130,246,0.5) —— 阴影按规则跳过。
+   - apps/desktop/pages/components/editor/editorHorizontalToolbar.vue:155-157
+     文字颜色调色板 colors 数组 + .color-option/.color-indicator 的 :style 背景 —— 用户内容颜色，跳过。
+   ============================================================ */
+
+/* 特别零碎/跳过说明：
+   - EmojiPickerPopup.vue:754 .result-count { color:#1890ff }：样式存在但模板中未使用该类，未写规则。
+   - 各 Placeholder 组件（Attachment/Audio/Image/VideoPlaceholder.vue）的 #9ca3af/#374151/#6b7280
+     等均为 Tailwind 灰阶（近灰），按灰度规则忽略；暗色适配中的 #444/#888/#aaa/#e0e0e0 同为灰。
+   - VideoNode.vue 的 box-shadow（#3b82f6/#60a5fa 选中描边）按规则跳过阴影。
+   - dateSelector.vue 暗色块（.dark-mode ...）中的彩色均与浅色同一基类，已被上方 !important 规则覆盖，不重复列选择器。 */
+
+/* ---------- g3 ---------- */
+/* ==========================================================================
+   G3: editor/customBlock/*.vue + editor/styles/editor.css + styles/editor-theme.css
+   theme-pure 纯净之初覆盖片段
+   ========================================================================== */
+
+/* ---------- customBlock 小组件 ---------- */
+
+/* 来源: customBlock/columnBlock.vue — 聚焦时的蓝色边框 #1890ff / 暗色 #539bf5 */
+html[data-theme-skin="theme-pure"] .column-content:focus-within {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: customBlock/tabBlock.vue / verTabBlock.vue — 添加标签按钮 hover 蓝色 #1890ff */
+html[data-theme-skin="theme-pure"] .tab-add-inline:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: customBlock/tabBlock.vue / verTabBlock.vue / editor.css — 右键菜单删除项红色 #ff4d4f/#fff1f0 */
+html[data-theme-skin="theme-pure"] .drag-menu-item.delete,
+html[data-theme-skin="theme-pure"] .menu-item.delete {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .drag-menu-item.delete:hover,
+html[data-theme-skin="theme-pure"] .menu-item.delete:hover {
+  background-color: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: customBlock/codeBlock.vue — 标题输入框蓝色边框 #1890ff */
+html[data-theme-skin="theme-pure"] .code-block-preview .title-input {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: customBlock/codeBlock.vue — 语言 tab hover / 添加按钮 hover 蓝色 */
+html[data-theme-skin="theme-pure"] .code-block-preview .tab-item:hover,
+html[data-theme-skin="theme-pure"] .code-block-preview .tab-add:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .code-block-preview .tab-item:hover + .tab-item {
+  border-left-color: var(--border-color-hover) !important;
+}
+
+/* 来源: customBlock/codeBlock.vue + editor.css — 复制成功绿色 #52c41a/#f6ffed */
+html[data-theme-skin="theme-pure"] .copy-btn.copied {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+  background: var(--bg-active) !important;
+}
+
+/* 来源: customBlock/codeBlock.vue + editor.css — 复制按钮 hover 蓝色边框/浅蓝底 */
+html[data-theme-skin="theme-pure"] .code-block-preview .copy-btn:hover {
+  border-color: var(--border-color-hover) !important;
+  background: var(--bg-active) !important;
+}
+
+/* 来源: customBlock/codeBlock.vue — 语言下拉选中项浅蓝底+蓝字 #e6f7ff/#1890ff（含暗色变体） */
+html[data-theme-skin="theme-pure"] .code-block-preview .option-item.active {
+  background: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: customBlock/codeBlock.vue — 搜索框聚焦蓝色边框 */
+html[data-theme-skin="theme-pure"] .code-block-preview .search-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* ---------- d2/d3/mermaid/math/mathGraph 预览：只覆盖工具栏/按钮/边框，图形内容跳过 ---------- */
+
+/* 来源: d2/d3/mermaid/math/mathGraphBlockPreview.vue + editor.css — 块删除按钮红色实心 rgba(255,77,79)/#ff4d4f */
+html[data-theme-skin="theme-pure"] .delete-btn,
+html[data-theme-skin="theme-pure"] .delete-btn:hover {
+  background: var(--btn-primary-bg) !important;
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: d2/d3/mathGraph/mermaidBlockPreview.vue — 弹窗标题输入框蓝边 #539bf5 */
+html[data-theme-skin="theme-pure"] .title-input {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: d2/d3/mermaid/mathGraphBlockPreview.vue — 工具栏 action 按钮 hover 蓝色 */
+html[data-theme-skin="theme-pure"] .action-btn:hover:not(:disabled),
+html[data-theme-skin="theme-pure"] .action-btn:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: math/mathGraphBlockPreview.vue — 公式输入框/代码编辑框聚焦蓝边 */
+html[data-theme-skin="theme-pure"] .formula-input:focus,
+html[data-theme-skin="theme-pure"] .textarea-wrapper .code-editor:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: d2/d3/mermaid/mathBlockPreview.vue — 预览切换悬浮按钮实心蓝 #539bf5/#4184e4 */
+html[data-theme-skin="theme-pure"] .preview-toggle-btn,
+html[data-theme-skin="theme-pure"] .preview-toggle-btn:hover {
+  background: var(--btn-primary-bg) !important;
+  border-color: var(--border-color-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: d2/math/mathGraphBlockPreview.vue — 滚动条 hover 蓝色 #539bf5 */
+html[data-theme-skin="theme-pure"] .textarea-wrapper .code-editor::-webkit-scrollbar-thumb:hover,
+html[data-theme-skin="theme-pure"] .preview-container::-webkit-scrollbar-thumb:hover,
+html[data-theme-skin="theme-pure"] .expressions-list::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-active) !important;
+}
+
+/* 来源: d2/d3/mermaid/math/mathGraphBlockPreview.vue — 渲染错误提示红色 #f85149 */
+html[data-theme-skin="theme-pure"] .error-message,
+html[data-theme-skin="theme-pure"] .error-hint {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: d2/d3/mermaid/math/mathGraphBlockPreview.vue — 下载/完成/添加表达式按钮实心蓝 */
+html[data-theme-skin="theme-pure"] .download-btn,
+html[data-theme-skin="theme-pure"] .download-btn:hover,
+html[data-theme-skin="theme-pure"] .done-btn,
+html[data-theme-skin="theme-pure"] .done-btn:hover,
+html[data-theme-skin="theme-pure"] .add-first-btn,
+html[data-theme-skin="theme-pure"] .add-first-btn:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: d2BlockPreview.vue — 下载进度条蓝色填充 #539bf5 */
+html[data-theme-skin="theme-pure"] .progress-fill {
+  background: var(--btn-primary-bg) !important;
+}
+
+/* 来源: mathBlockPreview.vue — 符号面板 tab hover 蓝字 / active 实心蓝 #316dca */
+html[data-theme-skin="theme-pure"] .symbol-tab:hover {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .symbol-tab.active {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: mathBlockPreview.vue — 符号按钮 hover 蓝边 */
+html[data-theme-skin="theme-pure"] .symbol-btn:hover {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: mathGraphBlockPreview.vue — 表达式项 hover/active 蓝边 */
+html[data-theme-skin="theme-pure"] .expression-item:hover,
+html[data-theme-skin="theme-pure"] .expression-item.active {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: mathGraphBlockPreview.vue — 表达式删除按钮 hover 红底 #f85149 */
+html[data-theme-skin="theme-pure"] .expr-delete:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: mathGraphBlockPreview.vue — 快捷函数/视图按钮 hover 蓝色 */
+html[data-theme-skin="theme-pure"] .quick-btn:hover,
+html[data-theme-skin="theme-pure"] .view-btn:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: mathGraphBlockPreview.vue — 加载圈蓝色 border-top #539bf5 */
+html[data-theme-skin="theme-pure"] .loading-spinner {
+  border-top-color: var(--border-color-hover) !important;
+}
+
+/* ---------- editor/styles/editor.css ---------- */
+
+/* 来源: editor.css — 链接输入框聚焦/主按钮 #3b82f6/#2563eb */
+html[data-theme-skin="theme-pure"] .link-input-container input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .link-input-container button:first-of-type,
+html[data-theme-skin="theme-pure"] .link-input-container button:first-of-type:hover {
+  background-color: var(--btn-primary-bg) !important;
+  border-color: var(--border-color-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: editor.css — 编辑器链接/脚注引用等蓝色文字 #2563eb/#1d4ed8 */
+html[data-theme-skin="theme-pure"] .editor-content .ProseMirror a.editor-link,
+html[data-theme-skin="theme-pure"] .editor-content .ProseMirror a.editor-link:hover,
+html[data-theme-skin="theme-pure"] .editor-content .ProseMirror .footnote-ref,
+html[data-theme-skin="theme-pure"] .editor-content .ProseMirror .footnote-def-label,
+html[data-theme-skin="theme-pure"] .footnote-label,
+html[data-theme-skin="theme-pure"] .footnote-goto:hover {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: editor.css — 脚注输入聚焦蓝边 */
+html[data-theme-skin="theme-pure"] .footnote-text:focus,
+html[data-theme-skin="theme-pure"] .footnote-edit-field input:focus,
+html[data-theme-skin="theme-pure"] .footnote-edit-popup textarea:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: editor.css — 脚注保存按钮实心蓝 */
+html[data-theme-skin="theme-pure"] .footnote-edit-actions .save-btn,
+html[data-theme-skin="theme-pure"] .footnote-edit-actions .save-btn:hover {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: editor.css — 缩进对齐线 hover 红色半透明 rgba(255,0,0,0.3) */
+html[data-theme-skin="theme-pure"] .editor-content .ProseMirror .flat-list-item .list-gutter .indent-line:hover {
+  background-color: rgba(128, 128, 128, 0.3) !important;
+}
+
+/* 来源: editor.css — 待办复选框选中态蓝色 #4a9eff */
+html[data-theme-skin="theme-pure"] .custom-checkbox.checked::before {
+  background: var(--btn-primary-bg) !important;
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: editor.css — 填空（cloze）揭示/固定显示态蓝色/绿色 */
+html[data-theme-skin="theme-pure"] .blank-content {
+  border-bottom-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .blank-revealed,
+html[data-theme-skin="theme-pure"] .blank-persistent {
+  background-color: var(--bg-active) !important;
+  border-bottom-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .blank-revealed:not(.blank-persistent):hover,
+html[data-theme-skin="theme-pure"] .blank-persistent:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* 来源: editor.css — 信息提示块 tip-block 五种彩色变体（浅色 + 暗色 rgba） */
+html[data-theme-skin="theme-pure"] .tip-block.tip-info,
+html[data-theme-skin="theme-pure"] .tip-block.tip-success,
+html[data-theme-skin="theme-pure"] .tip-block.tip-warning,
+html[data-theme-skin="theme-pure"] .tip-block.tip-error,
+html[data-theme-skin="theme-pure"] .tip-block.tip-important {
+  background-color: var(--bg-active) !important;
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .tip-block.tip-info .tip-block-header,
+html[data-theme-skin="theme-pure"] .tip-block.tip-success .tip-block-header,
+html[data-theme-skin="theme-pure"] .tip-block.tip-warning .tip-block-header,
+html[data-theme-skin="theme-pure"] .tip-block.tip-error .tip-block-header,
+html[data-theme-skin="theme-pure"] .tip-block.tip-important .tip-block-header {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+/* 来源: editor.css — 批注（annotation）红色下划线/悬停蓝色 */
+html[data-theme-skin="theme-pure"] .annotation-source,
+html[data-theme-skin="theme-pure"] .annotation-wrapper:hover .annotation-source {
+  border-bottom-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .annotation-desc-down:hover {
+  background-color: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .edit-input {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: editor.css — 数学公式错误文字红色 #ff4d4f */
+html[data-theme-skin="theme-pure"] .math-error {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: editor.css — 浮动块（FloatBlock）卡片图标/类型粉红色 #c2185b + 渐变底 */
+html[data-theme-skin="theme-pure"] .fb-card-icon {
+  color: var(--text-primary) !important;
+  background: var(--bg-active) !important;
+}
+html[data-theme-skin="theme-pure"] .fb-card-type,
+html[data-theme-skin="theme-pure"] .fb-card-item-type {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .fb-selector-search input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: editor.css — 浮动块拖拽调整参考线蓝色 #409eff */
+html[data-theme-skin="theme-pure"] .fb-resize-line-v,
+html[data-theme-skin="theme-pure"] .fb-resize-line-h {
+  background: var(--btn-primary-bg) !important;
+}
+
+/* 来源: editor.css — 浮动块位置切换按钮 hover 蓝色 */
+html[data-theme-skin="theme-pure"] .fb-position-toggle-top:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: editor.css — 轮播指示点激活态蓝色 #1890ff */
+html[data-theme-skin="theme-pure"] .carousel-render-dot.active {
+  background-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: editor.css — 拖拽点击高亮/拖拽手柄高亮浅蓝底 #e0f2fe/#bae6fd */
+html[data-theme-skin="theme-pure"] .drag-click-highlight,
+html[data-theme-skin="theme-pure"] .flat-list-content.drag-click-highlight {
+  background-color: var(--bg-active) !important;
+}
+html[data-theme-skin="theme-pure"] .drag-handle-highlight,
+html[data-theme-skin="theme-pure"] .drag-handle-highlight > .list-gutter {
+  background-color: var(--bg-hover) !important;
+}
+
+/* 来源: editor.css — 快速笔记选中描边/聚焦/选区的蓝色 rgba(59,130,246,x) 与 #3b82f6 */
+html[data-theme-skin="theme-pure"] .ProseMirror [data-qn-session].ProseMirror-selectednode,
+html[data-theme-skin="theme-pure"] .ProseMirror [data-quicknote-session].ProseMirror-selectednode {
+  outline-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .ProseMirror [data-quicknote-session] .quick-note-content[contenteditable="true"]:focus {
+  background: rgba(128, 128, 128, 0.05) !important;
+}
+html[data-theme-skin="theme-pure"] .ProseMirror [data-quicknote-session] .quick-note-content[contenteditable="true"] *::selection {
+  background: rgba(128, 128, 128, 0.2) !important;
+}
+
+/* ==========================================================================
+   跳过说明
+   - editor-theme.css：几乎全部使用 var(--*)；仅 .highlight 黄色高亮 rgba(254,240,138,0.3)
+     属"编辑器正文高亮"（用户内容），按要求跳过；.image-titlebar 等为灰色，跳过。
+   - editor.css 中以下彩色未覆盖（在 apps/desktop 内未找到任何模板/JS 使用，疑似遗留死样式）：
+     .line-number-toggle、.code-action-btn、.math-action-btn、.math-formula-input、
+     .code-title-input、.code-language-select、.cb-*（列块）、.mc-*（多栏）、.mg-*（函数图）、
+     .mmd-*（mermaid）、.tbl-*（表格）、.cd-*（倒计时）、.ht-render-tab、.vt-render-tab、
+     .d2-action-btn.primary、.fb-upload-btn、.pdf-filename-link、.audio-filename-link、
+     .attachment-filename-link、.pdf/audio/attachment-action-text、.cd-display 等。
+   - editor.css 中 .code-keyword/.code-string/.code-number 语法高亮色：按要求跳过。
+   - editor.css 中 .highlight 底色、图片/视频 error 边框（媒体元素）：跳过。
+   - editor.css blockquote 深色 #2d2d3a/#6c6c7c：近中性色且属正文排版，跳过。
+   - multiColumn.vue 的 .delete-item 红色样式在模板中不存在（死样式），跳过；
+     multiColumn 的 bgColorPresets 栏底色是用户内容，跳过。
+   - carouselBlock/tableBlock/foldBlock：仅灰度色与 box-shadow，无需覆盖。
+
+   JS 动态生成、无法用 CSS 覆盖的颜色：
+   - d3BlockPreview.vue 脚本内（约 344-563 行）：D3 图表柱/线/饼/力导向图的
+     fill/stroke（#1890ff、#40a9ff、schemeCategory10 等）——图形内容，本就跳过。
+   - mathGraphBlockPreview.vue:156 — Desmos 表达式曲线颜色数组 colors
+     （#2d70b3 等 9 色），写入 Desmos 计算器配置，属图形内容。
+   - d2BlockPreview.vue 模板字符串中的 style.fill（#e1f5fe 等）——D2 图形内容。
+   ========================================================================== */
+
+/* ---------- g4 ---------- */
+/* ==========================================================================
+   G4 顶栏 / 通用 / 右栏 / 根组件 — theme-pure 覆盖片段
+   作用范围: titleBarButton/ (CenterButtons 模块图标方块除外)、common/、
+   rightpanel/、model/、components 根下指定 .vue
+   ========================================================================== */
+
+/* 来源: titleBarButton/CollectionCard.vue — 右键菜单“删除”危险项 */
+/* 来源: titleBarButton/highlightCard.vue — 菜单“删除”项（.menu-item.delete） */
+html[data-theme-skin="theme-pure"] .context-menu-item.danger,
+html[data-theme-skin="theme-pure"] .menu-item.delete {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .context-menu-item.danger:hover,
+html[data-theme-skin="theme-pure"] .menu-item.delete:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/ExternalUploadDialog.vue — 错误提示文字 */
+html[data-theme-skin="theme-pure"] .eu-error {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/ExternalUploadDialog.vue — 拖拽悬停时 dropzone 蓝色边框 */
+html[data-theme-skin="theme-pure"] .eu-dropzone.dragover {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: titleBarButton/ExternalUploadDialog.vue — dropzone 链接 */
+html[data-theme-skin="theme-pure"] .eu-dropzone-link {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/ExternalUploadDialog.vue — 网盘品牌图标（百度/夸克/阿里云） */
+html[data-theme-skin="theme-pure"] .eu-auth-icon.baidu,
+html[data-theme-skin="theme-pure"] .eu-auth-icon.quark,
+html[data-theme-skin="theme-pure"] .eu-auth-icon.aliyun {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/ExternalUploadDialog.vue — 文件选中复选框（实心蓝底） */
+html[data-theme-skin="theme-pure"] .eu-checkbox.checked {
+  background-color: var(--btn-primary-bg) !important;
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: titleBarButton/ExternalUploadDialog.vue — 文件类型彩色小图标 */
+html[data-theme-skin="theme-pure"] .eu-file-icon.folder,
+html[data-theme-skin="theme-pure"] .eu-file-icon.video,
+html[data-theme-skin="theme-pure"] .eu-file-icon.image,
+html[data-theme-skin="theme-pure"] .eu-file-icon.audio {
+  color: var(--text-secondary) !important;
+}
+
+/* 来源: titleBarButton/ExternalUploadDialog.vue / model/GroupNameDialog.vue / model/popupTip.vue
+   — 弹窗主按钮（实心蓝底白字） */
+html[data-theme-skin="theme-pure"] .popup-btn.btn-primary {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .popup-btn.btn-primary:hover {
+  background-color: var(--primary-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 侧栏选中项（橙色浅底+橙字） */
+html[data-theme-skin="theme-pure"] .sidebar-item.active {
+  background: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .sidebar-item.active .item-count {
+  color: var(--text-secondary) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 输入框 focus 橙色边框 */
+html[data-theme-skin="theme-pure"] .memoria-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 发送/保存按钮（实心 slate 底色，作为主题主按钮处理）。
+   :not([style]) 排除带内联透明样式的“取消”按钮；限定 .memoria-content 避免误伤
+   mainpanel/zhineng/AiInputArea.vue 的同名 .send-btn（不在本片段范围） */
+html[data-theme-skin="theme-pure"] .memoria-content .send-btn:not([style]) {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 日期分组标题（绿色），今天加粗 */
+html[data-theme-skin="theme-pure"] .date-header {
+  color: var(--text-secondary) !important;
+}
+html[data-theme-skin="theme-pure"] .date-header.is-today {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 置顶卡片左侧橙色条 */
+html[data-theme-skin="theme-pure"] .memoria-card.pinned {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 下拉菜单“删除”项 */
+html[data-theme-skin="theme-pure"] .dropdown-item.delete {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .dropdown-item.delete:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 标签 chip（橙色浅底+橙字） */
+html[data-theme-skin="theme-pure"] .tag-pill {
+  background: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/Memoria.vue — 操作按钮激活态（橙字）。限定 .memoria-content 防止误伤其他模块同名类 */
+html[data-theme-skin="theme-pure"] .memoria-content .action-btn.active {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/PdfCard.vue — 页码输入框 focus 蓝框 */
+html[data-theme-skin="theme-pure"] .page-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: titleBarButton/PdfCard.vue — 自动缩放标记（绿色文字） */
+html[data-theme-skin="theme-pure"] .zoom-level.auto,
+html[data-theme-skin="theme-pure"] .zoom-level.auto:hover {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/PdfCard.vue — 高亮工具按钮激活态（橙色半透明底+橙字） */
+html[data-theme-skin="theme-pure"] .pdf-toolbar .toolbar-btn.active {
+  background: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/RightButtons.vue — 窗口关闭按钮 hover 红底 */
+html[data-theme-skin="theme-pure"] .window-btn.close:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: titleBarButton/wareRoom.vue — 下载进度条蓝色填充。
+   限定 .progress-bar-container 避免误伤 common/AudioBase.vue 的进度条轨道
+   （.progress-bar-wrapper>.progress-bar，用 var() 无需覆盖）及范围外的 d2BlockPreview */
+html[data-theme-skin="theme-pure"] .progress-bar-container .progress-bar {
+  background-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: titleBarButton/whiteBoard.vue — 白板页签激活图标方块（绿色底）。
+   限定 .whiteboard-wrapper 避免误伤同目录 ViewMap.vue 的 .tab-item.active svg（无背景色） */
+html[data-theme-skin="theme-pure"] .whiteboard-wrapper .tab-item.active svg {
+  background-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: common/AttachmentBase.vue — 附件删除按钮 hover */
+html[data-theme-skin="theme-pure"] .action-btn.delete:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: common/AudioBase.vue — 循环选区蓝色半透明遮罩 */
+html[data-theme-skin="theme-pure"] .loop-region {
+  background: rgba(128, 128, 128, 0.3) !important;
+}
+
+/* 来源: common/ImageBase.vue — 图片缩放手柄（蓝色半透明） */
+html[data-theme-skin="theme-pure"] .resize-handle-wrapper:hover .resize-handle-bar {
+  background: rgba(128, 128, 128, 0.8) !important;
+}
+
+/* 来源: common/ImageBase.vue — “已入仓库”工具按钮（绿色半透明底） */
+html[data-theme-skin="theme-pure"] .image-toolbar button.in-warehouse,
+html[data-theme-skin="theme-pure"] .image-toolbar button.in-warehouse:hover {
+  background: rgba(128, 128, 128, 0.8) !important;
+}
+
+/* 来源: common/PdfViewer.vue / SplashScreen.vue — 加载圈彩色顶边。
+   限定容器避免误伤范围外 editor/customBlock/mathGraphBlockPreview.vue 的同名类 */
+html[data-theme-skin="theme-pure"] .pdf-viewer .loading-spinner,
+html[data-theme-skin="theme-pure"] .splash-screen .loading-spinner {
+  border-top-color: var(--text-primary) !important;
+}
+
+/* 来源: common/PdfViewer.vue — PDF 加载失败图标 */
+html[data-theme-skin="theme-pure"] .pdf-error svg {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: common/PdfViewer.vue / common/VideoBase.vue / WebContent.vue
+   — “重试/在系统中打开”实心按钮（含 PdfViewer 内联绿色 style，被 !important 压过） */
+html[data-theme-skin="theme-pure"] .retry-btn {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .retry-btn:hover {
+  background: var(--primary-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: common/PdfViewer.vue — 文本层选中高亮（蓝色半透明） */
+html[data-theme-skin="theme-pure"] .pdf-text-layer ::selection,
+html[data-theme-skin="theme-pure"] .pdf-text-layer ::-moz-selection {
+  background: rgba(128, 128, 128, 0.4) !important;
+}
+
+/* 来源: common/PdfViewer.vue — 区域高亮框（蓝框+蓝色半透明底） */
+html[data-theme-skin="theme-pure"] .area-highlight-box {
+  border-color: var(--border-color-hover) !important;
+  background: rgba(128, 128, 128, 0.1) !important;
+}
+html[data-theme-skin="theme-pure"] .area-highlight-box:hover {
+  background: rgba(128, 128, 128, 0.2) !important;
+}
+html[data-theme-skin="theme-pure"] .area-highlight-drawing {
+  border-color: var(--border-color-hover) !important;
+  background: rgba(128, 128, 128, 0.05) !important;
+}
+
+/* 来源: common/VideoBase.vue — 控制按钮激活态（蓝字） */
+html[data-theme-skin="theme-pure"] .control-btn.active {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: common/VideoBase.vue — 播放进度条蓝色填充 */
+html[data-theme-skin="theme-pure"] .progress-fill {
+  background: var(--btn-primary-bg) !important;
+}
+
+/* 来源: common/VideoBase.vue — 循环选区边框（左右蓝边，底色与 AudioBase 共用 .loop-region 规则） */
+html[data-theme-skin="theme-pure"] .loop-region {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: common/VideoBase.vue — “设置循环”实心按钮 */
+html[data-theme-skin="theme-pure"] .set-loop-btn {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .set-loop-btn:hover {
+  background: var(--primary-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: rightpanel/rightPanelTabs.vue — 页签关闭按钮 hover 红底 */
+html[data-theme-skin="theme-pure"] .action-btn.close-action:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: model/GroupNameDialog.vue — 分组名输入框 focus 蓝框 */
+html[data-theme-skin="theme-pure"] .group-name-field:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: LoginPage.vue / SplashScreen.vue — Logo 蓝色文字 */
+html[data-theme-skin="theme-pure"] .logo {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: LoginPage.vue — 表单输入框 focus 蓝框 */
+html[data-theme-skin="theme-pure"] .form-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: LoginPage.vue — 发送验证码按钮（实心蓝底） */
+html[data-theme-skin="theme-pure"] .send-code-btn {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .send-code-btn:hover:not(:disabled) {
+  background: var(--primary-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: LoginPage.vue — 登录提交按钮可用态（实心蓝底） */
+html[data-theme-skin="theme-pure"] .login-submit-btn.can-login {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .login-submit-btn.can-login:hover {
+  background: var(--primary-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: LoginPage.vue — 错误提示（红字+红色半透明底） */
+html[data-theme-skin="theme-pure"] .error-msg {
+  color: var(--text-primary) !important;
+  background: rgba(128, 128, 128, 0.1) !important;
+}
+
+/* 来源: LoginPage.vue — 模拟登录链接 hover 橙字 */
+html[data-theme-skin="theme-pure"] .simulation-link:hover {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: WebBase.vue — 收藏按钮已收藏态（红心） */
+html[data-theme-skin="theme-pure"] .favorite-btn.favorited,
+html[data-theme-skin="theme-pure"] .favorite-btn.favorited:hover {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: WebContent.vue — 网页加载失败图标 */
+html[data-theme-skin="theme-pure"] .error-message svg {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: resizer.vue — 分隔条 hover/手柄（暗蓝灰 #34495e） */
+html[data-theme-skin="theme-pure"] .resizer:hover,
+html[data-theme-skin="theme-pure"] .handle {
+  background-color: var(--bg-active) !important;
+}
+
+/* ==========================================================================
+   JS 动态生成、无法用 CSS 覆盖（或不宜覆盖）的颜色
+   ==========================================================================
+   - titleBarButton/Memoria.vue L416 handleLocateTask():
+       el.style.backgroundColor = 'rgba(64, 169, 255, 0.22)' —— 定位待办时的
+       临时闪烁高亮（1.6s 后清除），目标节点是动态查询出的卡片/条目元素，
+       无稳定选择器，且为瞬时反馈，未覆盖。
+   - titleBarButton/PdfCard.vue L597-603、titleBarButton/highlightCard.vue L408-414、
+     common/PdfViewer.vue L151-157 / L758:
+       高亮颜色映射表（yellow/red/orange/green/blue/purple/pink）—— 用户自选的
+       高亮内容颜色，属排除项（用户内容颜色），未覆盖。
+   - titleBarButton/CenterButtons.vue L22: svg 内联 style="color: rgb(28,32,51)"
+       模块图标方块区域已由其他片段处理，跳过。
+   - rightpanel/rightPanelTabs.vue L51: journal svg 内联 color rgb(74,85,101)，
+       灰蓝色小图标，近灰度，跳过。
+
+   已确认存在但按规范跳过/未覆盖的项
+   ==========================================================================
+   - titleBarButton/Diary.vue L1093 .toolbar-btn.delete-btn:hover:
+       模板中不存在 delete-btn 元素（死代码样式），未覆盖。
+   - titleBarButton/Memoria.vue .rich-content 内的 blockquote/链接/任务复选框颜色
+       （#2d2d3a、#2563eb、#4a9eff）：用户笔记正文内容，属排除项，未覆盖。
+   - titleBarButton/PdfCard.vue / common/PdfViewer.vue PDF 阅读器深灰铬色底
+       （#525659、#323639、#404346 等近灰深色）：PDF 渲染区背景，保持原样。
+   - titleBarButton/AIChat.vue .tab-btn.active 的 #d1d5db 边框、resizer.vue 的
+       #d5dbe1 底色、LoginPage .error-msg 之外的大量 #fff/#f5f5f5 等：灰度色，跳过。
+   - rightpanel.vue L749-772 的 .yeqian/.riji/.cangku/.biaozhu/.zhineng/.browser
+       .active 彩色图标方块规则：整段处于 CSS 注释（/* ... */）中，是死代码，未覆盖。
+   - titleBarButton/ImageCard.vue / VideoCard.vue / AudioCard.vue / highLight.vue /
+     Schedule.vue / WebCard.vue / common/CollectionBase.vue 中命中的颜色均为
+       var(--xxx, 回退色) 形式或 box-shadow，按规范跳过。
+   - components/migration/ 目录为空，无文件可扫描。
+*/
+
+/* ---------- g5 ---------- */
+/* G5 mainpanel A 组 — theme-pure 补丁
+   覆盖目录: mainpanel/schedule/ riji/ zhineng/ biaozhu/ 及 TabDiary.vue */
+
+/* 来源: apps/desktop/pages/components/mainpanel/zhineng/ChatSessionList.vue — 删除会话按钮 hover 的红色半透明底色 (rgba(239,68,68,0.1))；其 color 用的是 var(--error-color)，按规则不动 */
+html[data-theme-skin="theme-pure"] .action-btn.delete:hover {
+  background-color: rgba(128, 128, 128, 0.1) !important;
+}
+
+/* 来源: apps/desktop/pages/components/mainpanel/zhineng/ChatSessionList.vue — 重命名对话框"确定"按钮 hover 写死靛蓝 #4338ca（基色本是 var(--primary-color)） */
+html[data-theme-skin="theme-pure"] .btn-confirm:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+/* 来源: apps/desktop/pages/components/mainpanel/zhineng/AiMassageArea.vue — AI 消息内代码块 pre 写死深蓝灰底 #1f2937 / #0d1117（含 [data-theme="dark"] 变体），一条规则同时压住两者 */
+html[data-theme-skin="theme-pure"] .ai-content pre {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: apps/desktop/pages/components/mainpanel/zhineng/AiMassageArea.vue — 消息跳转高亮动画 highlight-pulse 关键帧里的蓝色 rgba(59,130,246,x)；@keyframes 无法用选择器覆盖，改用灰色关键帧并替换 animation-name（关键帧中的 box-shadow 按规则跳过） */
+@keyframes theme-pure-highlight-pulse {
+  0% {
+    background-color: rgba(128, 128, 128, 0.3);
+  }
+
+  50% {
+    background-color: rgba(128, 128, 128, 0.1);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+html[data-theme-skin="theme-pure"] .message-wrapper.highlight-message {
+  animation-name: theme-pure-highlight-pulse !important;
+}
+
+/* 来源: apps/desktop/pages/components/mainpanel/riji/CardInfo.vue — 状态清除按钮 / 标签删除按钮 hover 写死红色 #ff4d4f */
+html[data-theme-skin="theme-pure"] .status-remove-btn:hover,
+html[data-theme-skin="theme-pure"] .tag-delete-btn:hover {
+  color: var(--text-primary) !important;
+}
+
+/* ===================== 跳过与说明 =====================
+
+1. biaozhu/ 目录为空；TabDiary.vue 的 <style scoped> 为空、模板无颜色，无需覆盖。
+
+2. 以下声明使用 var(--...)（按排除规则不覆盖），但请注意它们带彩色兜底值，
+   若 theme-pure 未定义 --error-color，仍会显示红色，建议在主题变量表里把 --error-color 定义为灰色：
+   - schedule/ScheduleMonth.vue:355  .day-num.today-num  background: var(--error-color, #ff4d4f)
+   - schedule/ScheduleYear.vue:330/369/416  .heatmap-cell.today / .mini-title / .mini-day-num.today-num  var(--error-color, #ff4d4f)
+   - schedule/ScheduleEventModal.vue:755-760  .btn-danger  var(--error-color, #ff4d4f)
+   - zhineng/ChatSessionList.vue:471  .action-btn.delete:hover  color: var(--error-color)
+   - riji/Calendar.vue:395  .day-cell.weekend  color: var(--error-color)
+
+3. 已按任务要求跳过的既有处理：
+   - schedule/ScheduleSidebar.vue 分组色（:style="{ color: g.color }"，JS 数据 #ff4d4f/#ff7a45/#40a9ff/#9254de，内联样式，G5 前置已处理）
+   - schedule/ScheduleSidebar.vue:445 .todo-date.is-overdue 逾期红色（已处理）
+   - 日程事件色块（用户自定义颜色，用户内容）
+
+4. 灰度颜色按规则忽略（#fff/#000/#999/#c0c0c0/#d1d5db/#9ca3af/#e5e7eb、rgba(0,0,0,x) 遮罩、box-shadow 等），分布于：
+   riji/CardInfo.vue、riji/Calendar.vue、riji/DateNavigator.vue、zhineng/AiInputArea.vue、
+   zhineng/AiMassageArea.vue（#000 正文、滚动条、.cancel-btn 灰底）、zhineng/ChatSessionList.vue（滚动条）、
+   schedule/ScheduleYear.vue（.day-tip 黑底白字）、schedule/ScheduleEventModal.vue（遮罩）。
+
+5. zhineng/AiMassageArea.vue 中 .save-btn(#4f46e5)/.cancel-btn/.edit-btn/.edit-actions 为死样式：
+   模板编辑模式（.edit-wrapper）里没有这些按钮，类名在 template 中不存在，故不写规则。
+   若后续恢复该 UI，save-btn 需补：background: var(--btn-primary-bg); color: var(--btn-primary-text)。
+
+6. JS 动态生成、CSS 无法覆盖的颜色：本组未发现（无 canvas/ECharts/字符串拼接颜色）。
+   ScheduleSidebar 的分组色虽是 JS 数据，但走内联 style，已由前置任务处理。
+*/
+
+/* ---------- g6 ---------- */
+/* ============================================================
+   G6 mainpanel B 组：cangku / shitu / baiban / baibanContent
+   纯净之初(theme-pure) 硬编码颜色覆盖片段
+   ============================================================ */
+
+/* 来源: cangku/CardGrid.vue — 白板划选框半透明蓝色底（border 已是 var 回退） */
+html[data-theme-skin="theme-pure"] .card-grid .selection-box,
+html[data-theme-skin="theme-pure"] .selection-box {
+  background-color: rgba(128, 128, 128, 0.1) !important;
+}
+
+/* 来源: cangku/CardPreview.vue — 聊天卡片头部图标、大纲序号、空态图标的紫色强调文字 */
+html[data-theme-skin="theme-pure"] .chat-header-preview svg,
+html[data-theme-skin="theme-pure"] .outline-item .outline-number {
+  color: var(--text-secondary) !important;
+}
+html[data-theme-skin="theme-pure"] .chat-empty,
+html[data-theme-skin="theme-pure"] .chat-empty svg {
+  color: var(--text-tertiary) !important;
+}
+
+/* 来源: cangku/FilterBar.vue — 添加/移除标签按钮 hover 的半透明蓝色底 */
+html[data-theme-skin="theme-pure"] .add-custom-btn:hover,
+html[data-theme-skin="theme-pure"] .remove-tag:hover {
+  background: var(--bg-hover) !important;
+}
+
+/* 来源: shitu/components/CreateFieldDialog.vue — 删除选项按钮 hover 红色 */
+html[data-theme-skin="theme-pure"] .remove-option-btn:hover {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: shitu/components/CustomFieldInput.vue — 校验错误红框与错误提示文字 */
+html[data-theme-skin="theme-pure"] .field-input.invalid {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .validation-error {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: shitu/TagboardTree.vue — 重命名输入框蓝色边框、保存筛选/确认/删除实心按钮、开关、删除菜单项 */
+html[data-theme-skin="theme-pure"] .folder-name-input,
+html[data-theme-skin="theme-pure"] .tag-name-input,
+html[data-theme-skin="theme-pure"] .create-tag-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .btn-save-filter,
+html[data-theme-skin="theme-pure"] .btn-save-filter:hover,
+html[data-theme-skin="theme-pure"] .btn-confirm,
+html[data-theme-skin="theme-pure"] .btn-confirm:hover,
+html[data-theme-skin="theme-pure"] .btn-delete,
+html[data-theme-skin="theme-pure"] .btn-delete:hover {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] input:checked + .slider {
+  background-color: var(--btn-primary-bg) !important;
+}
+html[data-theme-skin="theme-pure"] .dropdown-item.delete {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .dropdown-item.delete:hover {
+  background-color: var(--bg-active) !important;
+}
+
+/* 来源: shitu/viewmapContent.vue — 删除菜单项 hover 半透明红 */
+/* 注：.stat-value.todo/doing/done 彩色 chip 仅存在于样式块，template 中无对应元素（死样式），跳过 */
+html[data-theme-skin="theme-pure"] .edit-menu-delete:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* 来源: shitu/views/TableView.vue — .overdue 逾期红色为死样式（template 未使用），跳过 */
+
+/* 来源: shitu/views/TimelineView.vue — 时间轴状态圆点（JS getMarkerStyle 内联 :style，非 !important 可被覆盖） */
+html[data-theme-skin="theme-pure"] .timeline-dot {
+  background: var(--btn-primary-bg) !important;
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: baiban/WhiteboardTree.vue — 重命名输入框蓝色边框、删除按钮、删除菜单项 */
+html[data-theme-skin="theme-pure"] .whiteboard-name-input {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: baibanContent/baibanElements/ConnectionLine.vue — 选中连线蓝色描边 */
+html[data-theme-skin="theme-pure"] .connection-path.selected {
+  stroke: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/baibanElements/ConnectionToolbar.vue — 连线工具栏激活态与删除 hover */
+html[data-theme-skin="theme-pure"] .connection-edit-toolbar .tool-btn.active {
+  background: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .tool-btn.delete:hover {
+  background: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/baibanElements/ControlPoints.vue — 曲线/折线控制点与辅助虚线（SVG 属性） */
+html[data-theme-skin="theme-pure"] .control-points-group line {
+  stroke: var(--text-tertiary) !important;
+}
+html[data-theme-skin="theme-pure"] .control-points-group .control-point {
+  stroke: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .control-points-group .midpoint-control,
+html[data-theme-skin="theme-pure"] .control-points-group .midpoint-control-inner {
+  fill: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/baibanElements/TempConnectionLine.vue — 拖拽中的临时连线与端点 */
+html[data-theme-skin="theme-pure"] .temp-connection-path {
+  stroke: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .temp-connection-endpoint {
+  fill: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/board*Card.vue（AI/Attachment/Audio/Collection/Diary/Image/Note/Pdf/Video/Web）— 连线模式卡片蓝色边框 */
+html[data-theme-skin="theme-pure"] .note-card.is-connecting {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: baibanContent/BoardCard.vue — 卡片选中边框、连线目标绿色边框、标题输入框/正文编辑框边框 */
+html[data-theme-skin="theme-pure"] .board-card.is-selected:not([data-card-type="text"]),
+html[data-theme-skin="theme-pure"] .board-card[data-card-type="text"].is-selected .text-border-container {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .board-card.is-connection-target {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .board-card .title-input,
+html[data-theme-skin="theme-pure"] .board-card .content-textarea {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: baibanContent/boardContent.vue — 数字输入框聚焦边框、开关激活底色 */
+html[data-theme-skin="theme-pure"] .number-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] input:checked + .toggle-slider {
+  background-color: var(--btn-primary-bg) !important;
+}
+
+/* 来源: baibanContent/boardMainContent.vue — 标题输入框聚焦、划选框、连线悬停提示、SVG 辅助对齐线/控制点 */
+html[data-theme-skin="theme-pure"] .board-title-input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .board-main-content .selection-box {
+  border-color: var(--border-color-hover) !important;
+  background: rgba(128, 128, 128, 0.1) !important;
+}
+html[data-theme-skin="theme-pure"] .connection-hit-area:hover {
+  stroke: rgba(128, 128, 128, 0.15) !important;
+}
+html[data-theme-skin="theme-pure"] .connection-group:has(.is-selected) .connection-hit-area {
+  stroke: rgba(128, 128, 128, 0.25) !important;
+}
+html[data-theme-skin="theme-pure"] .guide-lines-layer line {
+  stroke: var(--text-tertiary) !important;
+}
+html[data-theme-skin="theme-pure"] .connections-layer .control-point {
+  fill: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/boardStatus.vue — 状态按钮激活态蓝色文字（底色已是 var 回退） */
+html[data-theme-skin="theme-pure"] .status-btn.active {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/boardStickyNote.vue — 便签编辑光标色（便签底色/图标色属用户内容，已跳过） */
+html[data-theme-skin="theme-pure"] .sticky-note.is-editing-content .sticky-editable {
+  caret-color: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/boardTool.vue — 工具栏激活态蓝色文字、钉住图标的橙色 */
+html[data-theme-skin="theme-pure"] .toolbar-container .pinned-btn.active,
+html[data-theme-skin="theme-pure"] .toolbar-container .shape-btn.active,
+html[data-theme-skin="theme-pure"] .toolbar-container .tool-btn.active {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .shape-btn.pinned .pin-icon {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: baibanContent/boardToolSetting.vue — 可见性图标蓝色、主按钮 */
+html[data-theme-skin="theme-pure"] .settings-modal .visibility-btn {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .settings-modal .settings-footer .btn-primary,
+html[data-theme-skin="theme-pure"] .settings-modal .settings-footer .btn-primary:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* ============================================================
+   JS 动态生成 / 无法（或不宜）用 CSS 覆盖的颜色
+   - shitu/views/TimelineView.vue:165 getMarkerStyle() — 状态色 #ff4d4f/#1890ff/#52c41a 经 :style 内联到 .timeline-dot，已用上方 CSS !important 覆盖；若将来改为内联 !important 则失效
+   - baibanContent/boardMainContent.vue:356/371 — canvas 绘制缩略图徽章 ctx.fillStyle（rgba(128,128,128,0.6)/#ffffff，本身是灰度，无需处理）
+   - baibanContent/baibanElements/ConnectionLine.vue 与 boardMainContent.vue — 连线 :stroke/:fill 绑定 connection.style.color（用户自选连线色，属用户内容，默认 #999 为灰）
+   - cangku/CardPreview.vue:813 colorMap — 高亮卡片用户自选高亮色（用户内容，跳过）
+   - baibanContent/boardStickyNote.vue — .sticky-note 背景 #fef9c3、.sticky-icon #92400e（便签用户底色，跳过）
+   - shitu/views/KanbanView.vue:51 与 TableView.vue:21 — 日记类型图标内联 style="color: rgb(74, 85, 101)"（蓝灰近灰、无类名可稳定选择，跳过）
+   - BoardCard.vue is-connection-target 的绿色 pulse box-shadow、ConnectionLine.vue 选中的 drop-shadow — box-shadow/filter 按规则跳过
+   ============================================================ */
+
+/* ---------- g7 ---------- */
+/* G7 plugin 组 — apps/desktop/pages/components/plugin/ */
+/* 主题: 纯净之初 (theme-pure)。Accounting.vue 已由其他组处理，不在本文件。 */
+
+/* 来源: Game2048.vue — 重新开始/撤销按钮（橙色实心按钮） */
+html[data-theme-skin="theme-pure"] .btn-restart,
+html[data-theme-skin="theme-pure"] .btn-undo {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: Game2048.vue — 胜利提示浮层（橙色徽章）与“继续游戏”按钮文字 */
+html[data-theme-skin="theme-pure"] .win-overlay {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .btn-continue {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: Game24.vue — 提示按钮、提交按钮（绿）、输入框 focus 边框 */
+html[data-theme-skin="theme-pure"] .btn-hint,
+html[data-theme-skin="theme-pure"] .btn-submit {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .input-area input:focus {
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: Game24.vue — 成功/失败反馈条（浅底色+彩色文字） */
+html[data-theme-skin="theme-pure"] .feedback.success,
+html[data-theme-skin="theme-pure"] .feedback.error {
+  background: var(--bg-active) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: Go.vue — 认输/重新开始按钮、终局文字（绿）、打劫提示（橙） */
+html[data-theme-skin="theme-pure"] .btn-pass {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .go-game .game-over,
+html[data-theme-skin="theme-pure"] .nonogram-game .win-banner,
+html[data-theme-skin="theme-pure"] .sokoban-game .win-banner,
+html[data-theme-skin="theme-pure"] .klotski-game .win-banner,
+html[data-theme-skin="theme-pure"] .idiom-chain .game-over {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .ko-hint {
+  color: var(--text-tertiary) !important;
+}
+
+/* 来源: Sokoban.vue — 上一关/下一关按钮（与 .btn-restart 共用，上面已含 .btn-restart） */
+html[data-theme-skin="theme-pure"] .btn-prev,
+html[data-theme-skin="theme-pure"] .btn-next {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: Sudoku.vue — 选中格/同数高亮格/错误格（橙色、红色半透明） */
+html[data-theme-skin="theme-pure"] .sudoku-cell.active,
+html[data-theme-skin="theme-pure"] .sudoku-cell.highlight {
+  background: rgba(128, 128, 128, 0.2) !important;
+}
+html[data-theme-skin="theme-pure"] .sudoku-cell.error {
+  background: rgba(128, 128, 128, 0.2) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: ChineseChess.vue — 选中点/上一步高亮（彩色半透明）、终局文字（橙） */
+html[data-theme-skin="theme-pure"] .chess-point.selected,
+html[data-theme-skin="theme-pure"] .chess-point.last {
+  background: rgba(128, 128, 128, 0.2) !important;
+}
+html[data-theme-skin="theme-pure"] .chinese-chess .game-over,
+html[data-theme-skin="theme-pure"] .game-2048 .game-over {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: Documents.vue — 新增/保存按钮；过期/临期左边框与状态文字 */
+html[data-theme-skin="theme-pure"] .btn-add,
+html[data-theme-skin="theme-pure"] .btn-save {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+html[data-theme-skin="theme-pure"] .docs-item.expired,
+html[data-theme-skin="theme-pure"] .docs-item.warning {
+  border-left-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .docs-status,
+html[data-theme-skin="theme-pure"] .docs-item.warning .docs-status {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: Drawing.vue — 激活标签页（橙色实心） */
+html[data-theme-skin="theme-pure"] .drawing-tabs button.active {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: IdiomChain.vue — 玩家/电脑接龙条（红/绿浅底色）、错误提示、输入框 focus */
+html[data-theme-skin="theme-pure"] .chain-item.player,
+html[data-theme-skin="theme-pure"] .chain-item.computer {
+  background: rgba(128, 128, 128, 0.2) !important;
+}
+html[data-theme-skin="theme-pure"] .error-msg,
+html[data-theme-skin="theme-pure"] .import-error {
+  color: var(--text-primary) !important;
+}
+
+/* 来源: Idiom.vue — 近反义词 chip hover 描边、AI 标题与高亮词、统计数字、每日一句描边/标签 */
+html[data-theme-skin="theme-pure"] .rel-chip:hover,
+html[data-theme-skin="theme-pure"] .welcome-daily:hover,
+html[data-theme-skin="theme-pure"] .similar-item:hover,
+html[data-theme-skin="theme-pure"] .work-chip:hover {
+  outline-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .ai-result-title,
+html[data-theme-skin="theme-pure"] .ai-result .hl-word,
+html[data-theme-skin="theme-pure"] .idiom-welcome .stat b,
+html[data-theme-skin="theme-pure"] .poetry-welcome .stat b {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .daily-label {
+  color: var(--text-secondary) !important;
+}
+
+/* 来源: Poetry.vue — 标注模式按钮（橙色实心 on 态） */
+html[data-theme-skin="theme-pure"] .tool-btn.on {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* 来源: Poetry.vue — 作者链接、标注词、标注提示、题目标签、相似度分数 */
+html[data-theme-skin="theme-pure"] .detail-author,
+html[data-theme-skin="theme-pure"] .anno-word,
+html[data-theme-skin="theme-pure"] .similar-score {
+  color: var(--text-primary) !important;
+}
+html[data-theme-skin="theme-pure"] .anno-word {
+  border-bottom-color: var(--border-color-hover) !important;
+}
+html[data-theme-skin="theme-pure"] .mark-hint {
+  color: var(--text-secondary) !important;
+}
+html[data-theme-skin="theme-pure"] .anno-title-tag {
+  color: var(--text-primary) !important;
+  border-color: var(--border-color-hover) !important;
+}
+
+/* 来源: Poetry.vue — 用户标记的诗句行底色（黄色半透明） */
+html[data-theme-skin="theme-pure"] .poem-line.marked {
+  background: rgba(128, 128, 128, 0.2) !important;
+}
+
+/* 来源: map/MarkerDetail.vue — 危险小按钮 hover（红色） */
+html[data-theme-skin="theme-pure"] .btn-mini-act.danger:hover {
+  border-color: var(--border-color-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 来源: map/MarkerFilesPanel.vue — 删除缩略图按钮 hover（红色实心） */
+html[data-theme-skin="theme-pure"] .mfp-remove:hover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* ================= 跳过与无法覆盖项说明 =================
+ *
+ * 游戏内容（按任务要求跳过）：
+ * - Game2048.vue: .board-2048/.tile-2048.t2~t2048 棋盘与数字块配色（.tile-2048 #cdc1b4/#776e65 等）
+ * - Game24.vue: .card-24 扑克牌（#c44 红底）
+ * - Go.vue: .go-board(#dcb35c)/.go-intersection::before/::after(#8b6914)/.go-star(#5a4a1a)/.go-stone 棋盘棋子；
+ *   .go-intersection.last .go-stone 的 #ff6a00 box-shadow 属 shadow，按规则跳过
+ * - Gomoku.vue: .board(#deb887/#8b6914)/.cell(#f0d9a8/#e8cfa0)/.stone 棋盘棋子
+ * - Minesweeper.vue: .mines-cell.mine/.exploded/.n1~.n8 雷区与数字颜色，全部为游戏内容
+ * - Nonogram.vue: .nonogram-cell.filled(#333 灰，忽略)/.filled.error(#c44) 格子状态属游戏内容
+ * - Sokoban.vue: .sokoban-cell.wall/empty/goal::before/box-on-goal::before 棋盘元素（#666/#2a2a2a 为灰，#ff6a00/#4caf50 目标点为游戏内容）
+ * - ChineseChess.vue: .chess-board(#dcb35c)/.chess-point::before/::after(#8b6914)/.piece.red/.piece.black/.river-text 棋盘棋子
+ * - Klotski.vue: .klotski-tile(#3a3a3a 灰)/.klotski-tile.correct(#2e7d32) 滑块属游戏内容
+ *
+ * 使用 var(--...) 声明（按排除规则跳过，依赖主题自身定义这些变量；若主题未定义则会漏出 fallback 彩色）：
+ * - Gomoku.vue: .restart-btn / .winner-banner 使用 var(--accent-color, #5ba8ff)
+ * - TikzEditor.vue: .btn-compile / .code-area:focus 使用 var(--primary, #ff6a00)
+ * - map/LeafletMap.vue: 多处 var(--primary-color, #4a9eff) / var(--error-color, #ff4d4f)（地图标记与控件）
+ * - Map.vue: var(--primary-color, #4a9eff) 相关声明
+ *
+ * JS 动态生成颜色（CSS 无法覆盖）：
+ * - TikzEditor.vue:41-56 — 拼接 iframe HTML 字符串内联 <style>：body{background:#fff;color:#000}、.error{color:#c00}，
+ *   在 iframe 文档内，全局样式表不可达（且 #fff/#000 为灰度，仅 #c00 为彩色错误文字）
+ * - map/LeafletMap.vue:123,128 — JS 模板字符串生成 Leaflet divIcon 内联 style（background:var(--primary-color);color:#fff），
+ *   走变量，主题定义 --primary-color 即可生效，无需覆盖
+ *
+ * 特别零碎/灰度跳过：Gomoku .current-player.black/.white(#333/#888 灰)、Idiom/Poetry 的 .idiom-toast/.poetry-toast(#333 灰)、
+ * .modal-mask(rgba(0,0,0,0.5) 灰)、.preview-area(#fff 灰)、Idiom/Poetry 各 .active/.selected 的 border-color:#fff（灰）。
+ */
+
+/* 来源: apps/desktop/pages/components/plugin/Accounting.vue — 分类/排行榜/记录/弹窗标题里的彩色 emoji 图标 */
+html[data-theme-skin="theme-pure"] .cat-icon,
+html[data-theme-skin="theme-pure"] .rank-icon,
+html[data-theme-skin="theme-pure"] .record-icon,
+html[data-theme-skin="theme-pure"] .dialog-title {
+  filter: grayscale(1) !important;
+}
+
+/* 笔记正文中的 emoji（EmojiMark 扩展渲染时包裹 class="tp-emoji" 的 span，仅装饰不改变内容） */
+html[data-theme-skin="theme-pure"] .ProseMirror .tp-emoji {
+  filter: grayscale(1) !important;
+}
+
+/* 来源: SettingsModal.vue 存储备份等 — 原生 checkbox/radio 的浏览器默认蓝色 */
+html[data-theme-skin="theme-pure"] input[type="checkbox"],
+html[data-theme-skin="theme-pure"] input[type="radio"] {
+  accent-color: var(--primary-color) !important;
 }
