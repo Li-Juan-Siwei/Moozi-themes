@@ -4,7 +4,7 @@
     "name": "糖果乐园",
     "version": "1.0.0",
     "description": "明亮活泼的糖果色系，粉黄撞色如糖果纸般缤纷，让写作像逛游乐园一样开心。",
-    "author": "Mozi",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M3.6 5.2 1.2 3.6a.5.5 0 0 0-.8.4v8a.5.5 0 0 0 .8.4l2.4-1.6a4.2 4.2 0 0 1 0-5.6zm8.8 0a4.2 4.2 0 0 1 0 5.6l2.4 1.6a.5.5 0 0 0 .8-.4V4a.5.5 0 0 0-.8-.4zM8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z\"/></svg>",
     "modes": [
       "light"
@@ -22,7 +22,7 @@
     "name": "奶油泡芙",
     "version": "1.0.0",
     "description": "奶油般温柔的暖黄色系，浅色如午后甜点，深色如焦糖拿铁，软糯治愈。",
-    "author": "Mozi",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 1a1.2 1.2 0 0 1 1.2 1.2A4.5 4.5 0 0 1 13 6.7 3 3 0 0 1 12 12.6a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9A3 3 0 0 1 3 6.7a4.5 4.5 0 0 1 3.8-4.5A1.2 1.2 0 0 1 8 1z\"/></svg>",
     "modes": [
       "light",
@@ -46,7 +46,7 @@
     "name": "护眼豆沙",
     "version": "1.0.0",
     "description": "经典豆沙绿护眼色系，低亮度低刺激，编辑器如老式护眼纸，久看不累。",
-    "author": "Mozi",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 4.5c-3 0-5.5 1.9-6.8 3.5a.8.8 0 0 0 0 1c1.3 1.6 3.8 3.5 6.8 3.5s5.5-1.9 6.8-3.5a.8.8 0 0 0 0-1C13.5 6.4 11 4.5 8 4.5zM8 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm0-1.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z\"/></svg>",
     "modes": [
       "light"
@@ -64,7 +64,7 @@
     "name": "紫藤",
     "version": "1.0.0",
     "description": "淡雅薰衣草紫，浅色轻盈通透，深色如暮光下的藤架，为界面添一抹温柔的书卷气。",
-    "author": "Mozi Team",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.6 5.6a2 2 0 1 1 2.8 2.8 2 2 0 0 1-2.8-2.8zm8.8 0a2 2 0 1 1-2.8 2.8 2 2 0 0 1 2.8-2.8zM5 12a2 2 0 1 1 2.8-2.8A2 2 0 0 1 5 12zm6 0a2 2 0 1 1-2.8-2.8A2 2 0 0 1 11 12z\"/></svg>",
     "modes": [
       "light",
@@ -88,7 +88,7 @@
     "name": "青野",
     "version": "1.0.0",
     "description": "雨后青草般的清新绿色系，浅色如晨雾原野，深色如夜幕松林，长时间使用舒缓自然。",
-    "author": "Mozi Team",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M13.5 2.5c-6 0-10 4-10 9.5 0 .5.1 1 .3 1.5C4.5 9 8.5 5 12 4.5 8 6 4.5 9.5 4 14c.7.4 1.5.5 2.5.5 5 0 7-6.5 7-12z\"/></svg>",
     "modes": [
       "light",
@@ -112,7 +112,7 @@
     "name": "曜石黑",
     "version": "1.0.0",
     "description": "纯黑 AMOLED 级深色主题，零亮度背景搭配琥珀金点缀，极致省电与专注。应用后将自动切换到深色模式。",
-    "author": "Mozi Team",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 1l5 5-5 9L3 6l5-5z\"/></svg>",
     "modes": [
       "dark"
@@ -130,7 +130,7 @@
     "name": "深海夜色",
     "version": "1.0.0",
     "description": "深蓝海洋风格的纯深色主题，幽蓝底色搭配天青主色，夜间使用沉静护眼。应用后将自动切换到深色模式。",
-    "author": "Mozi Team",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z\"/></svg>",
     "modes": [
       "dark"
@@ -148,7 +148,7 @@
     "name": "纯净之初",
     "version": "1.0.1",
     "description": "黑白灰极简主义，去掉一切杂色，图标、按钮、功能色全部只留黑白灰，专注内容本身。",
-    "author": "Mozi",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"5.5\"/></svg>",
     "modes": [
       "light",
@@ -172,7 +172,7 @@
     "name": "玫瑰佳人",
     "version": "1.0.0",
     "description": "优雅的玫瑰红色系，浅色如清晨花瓣带露，深色如夜色中的丝绒玫瑰，浪漫而克制。",
-    "author": "Mozi",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 14.2s-5.8-3.6-5.8-8A3.4 3.4 0 0 1 8 4.2a3.4 3.4 0 0 1 5.8 2c0 4.4-5.8 8-5.8 8z\"/></svg>",
     "modes": [
       "light",
@@ -196,7 +196,7 @@
     "name": "樱粉少女",
     "version": "1.0.0",
     "description": "樱花般柔软的粉色系，浅色如春日花雨，深色如夜樱绽放，甜而不腻。",
-    "author": "Mozi Team",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 2a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 8 2zM3.2 4.8a2.2 2.2 0 1 1 3.1 3.1 2.2 2.2 0 0 1-3.1-3.1zm9.6 0a2.2 2.2 0 1 1-3.1 3.1 2.2 2.2 0 0 1 3.1-3.1zM4.8 12.8a2.2 2.2 0 1 1 3.1-3.1 2.2 2.2 0 0 1-3.1 3.1zm6.4 0a2.2 2.2 0 1 1-3.1-3.1 2.2 2.2 0 0 1 3.1 3.1z\"/></svg>",
     "modes": [
       "light",
@@ -220,7 +220,7 @@
     "name": "暖意纸墨",
     "version": "1.0.0",
     "description": "米色纸张质感搭配暖棕文字与赭橙点缀，浅色如宣纸、深色如烛下古卷，适合长时间阅读写作。",
-    "author": "Mozi Team",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M12.433 10.07C14.133 10.585 16 11.15 16 8a8 8 0 1 0-8 8c1.996 0 1.826-1.504 1.649-3.08-.124-1.101-.252-2.234.803-2.57 1.419-.569 2.154 1.874 2.627 2.027 1.424.46 2.918.178 3.354-2.307zM8 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm4 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM5.5 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z\"/></svg>",
     "modes": [
       "light",
@@ -244,7 +244,7 @@
     "name": "醇酒红妆",
     "version": "1.0.0",
     "description": "沉静的酒红色系，浅色如宣纸衬胭脂，深色如窖藏红酒，醇厚有韵味。",
-    "author": "Mozi",
+    "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M4.5 2h7a.5.5 0 0 1 .5.5c0 3.1-1.5 5-3.3 5.4v4.6h2a.5.5 0 0 1 0 1H5.3a.5.5 0 0 1 0-1h2V7.9C5.5 7.5 4 5.6 4 2.5a.5.5 0 0 1 .5-.5z\"/></svg>",
     "modes": [
       "light",

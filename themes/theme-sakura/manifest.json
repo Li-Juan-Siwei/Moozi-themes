@@ -2,7 +2,7 @@
   "name": "樱粉少女",
   "version": "1.0.0",
   "description": "樱花般柔软的粉色系，浅色如春日花雨，深色如夜樱绽放，甜而不腻。",
-  "author": "Mozi Team",
+  "author": "Moozi Team",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 2a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 8 2zM3.2 4.8a2.2 2.2 0 1 1 3.1 3.1 2.2 2.2 0 0 1-3.1-3.1zm9.6 0a2.2 2.2 0 1 1-3.1 3.1 2.2 2.2 0 0 1 3.1-3.1zM4.8 12.8a2.2 2.2 0 1 1 3.1-3.1 2.2 2.2 0 0 1-3.1 3.1zm6.4 0a2.2 2.2 0 1 1-3.1-3.1 2.2 2.2 0 0 1 3.1 3.1z\"/></svg>",
   "category": "theme",
   "modes": ["light", "dark"],

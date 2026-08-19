@@ -2,7 +2,7 @@
   "name": "曜石黑",
   "version": "1.0.0",
   "description": "纯黑 AMOLED 级深色主题，零亮度背景搭配琥珀金点缀，极致省电与专注。应用后将自动切换到深色模式。",
-  "author": "Mozi Team",
+  "author": "Moozi Team",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 1l5 5-5 9L3 6l5-5z\"/></svg>",
   "category": "theme",
   "modes": ["dark"],
