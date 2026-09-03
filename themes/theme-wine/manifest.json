@@ -1,13 +1,24 @@
 {
-  "name": "醇酒红妆",
-  "version": "1.0.0",
-  "description": "沉静的酒红色系，浅色如宣纸衬胭脂，深色如窖藏红酒，醇厚有韵味。",
+  "name": "五行 · 热情胜火",
+  "version": "1.0.1",
+  "description": "五行属火。热烈的火焰橙红色系，浅色如晨光映炉，深色如夜幕燃薪，热情洋溢。",
   "author": "Moozi Team",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M4.5 2h7a.5.5 0 0 1 .5.5c0 3.1-1.5 5-3.3 5.4v4.6h2a.5.5 0 0 1 0 1H5.3a.5.5 0 0 1 0-1h2V7.9C5.5 7.5 4 5.6 4 2.5a.5.5 0 0 1 .5-.5z\"/></svg>",
   "category": "theme",
-  "modes": ["light", "dark"],
+  "modes": [
+    "light",
+    "dark"
+  ],
   "preview": {
-    "light": { "bg": "#faf5f5", "text": "#43292e", "primary": "#a03d4e" },
-    "dark": { "bg": "#241418", "text": "#eedddb", "primary": "#e08e88" }
+    "light": {
+      "bg": "#fdf4ec",
+      "text": "#4a2a1a",
+      "primary": "#d1502a"
+    },
+    "dark": {
+      "bg": "#221207",
+      "text": "#f2e0cf",
+      "primary": "#f08a4b"
+    }
   }
 }

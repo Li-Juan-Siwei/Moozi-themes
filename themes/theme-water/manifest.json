@@ -1,0 +1,13 @@
+{
+  "name": "五行 · 温婉似水",
+  "version": "1.0.0",
+  "description": "五行属水。柔和的湖水青蓝色系，浅色如清波荡漾，深色如静水深流，温婉包容，心境澄明。",
+  "author": "Moozi Team",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 1.5S3.5 6.5 3.5 9.8a4.5 4.5 0 0 0 9 0C12.5 6.5 8 1.5 8 1.5zM6 9.7a2 2 0 0 0 2 2 .6.6 0 0 0 0-1.2.8.8 0 0 1-.8-.8.6.6 0 0 0-1.2 0z\"/></svg>",
+  "category": "theme",
+  "modes": ["light", "dark"],
+  "preview": {
+    "light": { "bg": "#f2f8fb", "text": "#27404f", "primary": "#3a8fb7" },
+    "dark": { "bg": "#101c26", "text": "#d8e8f2", "primary": "#64b5d9" }
+  }
+}

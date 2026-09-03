@@ -1,13 +1,24 @@
 {
-  "name": "奶油泡芙",
-  "version": "1.0.0",
-  "description": "奶油般温柔的暖黄色系，浅色如午后甜点，深色如焦糖拿铁，软糯治愈。",
+  "name": "五行 · 坚韧同金",
+  "version": "1.0.1",
+  "description": "五行属金。暖阳鎏金般的黄色系，浅色如晨光洒金，深色如沉铜蕴光，温润中透着坚韧。",
   "author": "Moozi Team",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 1a1.2 1.2 0 0 1 1.2 1.2A4.5 4.5 0 0 1 13 6.7 3 3 0 0 1 12 12.6a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9A3 3 0 0 1 3 6.7a4.5 4.5 0 0 1 3.8-4.5A1.2 1.2 0 0 1 8 1z\"/></svg>",
   "category": "theme",
-  "modes": ["light", "dark"],
+  "modes": [
+    "light",
+    "dark"
+  ],
   "preview": {
-    "light": { "bg": "#fffaf0", "text": "#5c4a33", "primary": "#e8a33d" },
-    "dark": { "bg": "#262014", "text": "#efe2c8", "primary": "#f0b45c" }
+    "light": {
+      "bg": "#fffaf0",
+      "text": "#5c4a33",
+      "primary": "#e8a33d"
+    },
+    "dark": {
+      "bg": "#262014",
+      "text": "#efe2c8",
+      "primary": "#f0b45c"
+    }
   }
 }

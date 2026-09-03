@@ -19,9 +19,9 @@
   },
   {
     "id": "theme-cream",
-    "name": "奶油泡芙",
-    "version": "1.0.0",
-    "description": "奶油般温柔的暖黄色系，浅色如午后甜点，深色如焦糖拿铁，软糯治愈。",
+    "name": "五行 · 坚韧同金",
+    "version": "1.0.1",
+    "description": "五行属金。暖阳鎏金般的黄色系，浅色如晨光洒金，深色如沉铜蕴光，温润中透着坚韧。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 1a1.2 1.2 0 0 1 1.2 1.2A4.5 4.5 0 0 1 13 6.7 3 3 0 0 1 12 12.6a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9A3 3 0 0 1 3 6.7a4.5 4.5 0 0 1 3.8-4.5A1.2 1.2 0 0 1 8 1z\"/></svg>",
     "modes": [
@@ -38,6 +38,30 @@
         "bg": "#262014",
         "text": "#efe2c8",
         "primary": "#f0b45c"
+      }
+    }
+  },
+  {
+    "id": "theme-earth",
+    "name": "五行 · 敦厚若土",
+    "version": "1.0.0",
+    "description": "五行属土。沉稳的陶土大地色系，浅色如沃野良田，深色如厚土之夜，敦厚踏实，让人安心。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M6.5 3 2 12.5a.8.8 0 0 0 .7 1.2h10.6a.8.8 0 0 0 .7-1.2L9.5 3a1.8 1.8 0 0 0-3 0zm5.9 8.7H3.6l1.5-3 1.3 1.5a.8.8 0 0 0 1.2 0l1.4-1.6z\"/></svg>",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "preview": {
+      "light": {
+        "bg": "#f7f1e6",
+        "text": "#4b3f2e",
+        "primary": "#a87f3f"
+      },
+      "dark": {
+        "bg": "#211a11",
+        "text": "#e8dcc4",
+        "primary": "#c9a05e"
       }
     }
   },
@@ -85,9 +109,9 @@
   },
   {
     "id": "theme-mint",
-    "name": "青野",
-    "version": "1.0.0",
-    "description": "雨后青草般的清新绿色系，浅色如晨雾原野，深色如夜幕松林，长时间使用舒缓自然。",
+    "name": "五行 · 蓬勃如木",
+    "version": "1.0.1",
+    "description": "五行属木。雨后青草般的清新绿色系，浅色如晨雾原野，深色如夜幕松林，生机蓬勃，长时间使用舒缓自然。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M13.5 2.5c-6 0-10 4-10 9.5 0 .5.1 1 .3 1.5C4.5 9 8.5 5 12 4.5 8 6 4.5 9.5 4 14c.7.4 1.5.5 2.5.5 5 0 7-6.5 7-12z\"/></svg>",
     "modes": [
@@ -240,10 +264,34 @@
     }
   },
   {
-    "id": "theme-wine",
-    "name": "醇酒红妆",
+    "id": "theme-water",
+    "name": "五行 · 温婉似水",
     "version": "1.0.0",
-    "description": "沉静的酒红色系，浅色如宣纸衬胭脂，深色如窖藏红酒，醇厚有韵味。",
+    "description": "五行属水。柔和的湖水青蓝色系，浅色如清波荡漾，深色如静水深流，温婉包容，心境澄明。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 1.5S3.5 6.5 3.5 9.8a4.5 4.5 0 0 0 9 0C12.5 6.5 8 1.5 8 1.5zM6 9.7a2 2 0 0 0 2 2 .6.6 0 0 0 0-1.2.8.8 0 0 1-.8-.8.6.6 0 0 0-1.2 0z\"/></svg>",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "preview": {
+      "light": {
+        "bg": "#f2f8fb",
+        "text": "#27404f",
+        "primary": "#3a8fb7"
+      },
+      "dark": {
+        "bg": "#101c26",
+        "text": "#d8e8f2",
+        "primary": "#64b5d9"
+      }
+    }
+  },
+  {
+    "id": "theme-wine",
+    "name": "五行 · 热情胜火",
+    "version": "1.0.1",
+    "description": "五行属火。热烈的火焰橙红色系，浅色如晨光映炉，深色如夜幕燃薪，热情洋溢。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M4.5 2h7a.5.5 0 0 1 .5.5c0 3.1-1.5 5-3.3 5.4v4.6h2a.5.5 0 0 1 0 1H5.3a.5.5 0 0 1 0-1h2V7.9C5.5 7.5 4 5.6 4 2.5a.5.5 0 0 1 .5-.5z\"/></svg>",
     "modes": [
@@ -252,14 +300,14 @@
     ],
     "preview": {
       "light": {
-        "bg": "#faf5f5",
-        "text": "#43292e",
-        "primary": "#a03d4e"
+        "bg": "#fdf4ec",
+        "text": "#4a2a1a",
+        "primary": "#d1502a"
       },
       "dark": {
-        "bg": "#241418",
-        "text": "#eedddb",
-        "primary": "#e08e88"
+        "bg": "#221207",
+        "text": "#f2e0cf",
+        "primary": "#f08a4b"
       }
     }
   }
