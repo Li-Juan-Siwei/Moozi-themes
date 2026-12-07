@@ -1,0 +1,138 @@
+/* 把 theme-example 全部替换成你的主题 ID（manifest 所在目录名） */
+/* 浅色：没有 data-theme="dark" 时生效 */
+[data-theme-skin="theme-example"]:not([data-theme="dark"]) {
+  --primary-color: #4a9eff;
+  --primary-hover: #3a8eef;
+  --primary-light: #e8f4ff;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #e8e8e8;
+  --bg-hover: #f0f0f0;
+  --bg-active: #e0e0e0;
+  --board-canvas-bg: #e8e8e8;
+
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --text-inverse: #ffffff;
+
+  --border-color: #e0e0e0;
+  --border-color-hover: #d0d0d0;
+  --border-color-light: #eeeeee;
+  --border-light: #f0f0f0;
+  --border-dark: #cccccc;
+  --app-border-color: #c0c0c0;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --error-color: #ff4d4f;
+  --info-color: #1890ff;
+
+  --titlebar-bg: #f5f5f5;
+  --titlebar-text: #333333;
+  --sidebar-bg: #fafafa;
+  --sidebar-text: #333333;
+  --sidebar-border: #e8e8e8;
+
+  --editor-bg: #ffffff;
+  --editor-text: #333333;
+  --editor-border: #e0e0e0;
+
+  --card-bg: #ffffff;
+  --card-border: #e8e8e8;
+  --card-hover: #f5f5f5;
+  --card-shadow: rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: rgba(0, 0, 0, 0.1);
+
+  --btn-primary-bg: #4a9eff;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #f0f0f0;
+  --btn-secondary-text: #333333;
+  --btn-hover-bg: #e0e0e0;
+
+  --menu-bg: #ffffff;
+  --menu-border: #e8e8e8;
+  --menu-hover: #f5f5f5;
+
+  --input-bg: #ffffff;
+  --input-border: #d9d9d9;
+  --input-text: #333333;
+  --input-placeholder: #999999;
+
+  --scrollbar-thumb: #c0c0c0;
+  --scrollbar-thumb-hover: #a0a0a0;
+}
+
+/* 深色：必须同时带 data-theme="dark" 与皮肤属性（特异性高于 html[data-theme="dark"]） */
+[data-theme="dark"][data-theme-skin="theme-example"] {
+  --primary-color: #5ba8ff;
+  --primary-hover: #6cb2ff;
+  --primary-light: #1a3a5c;
+
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #252525;
+  --bg-tertiary: #333333;
+  --bg-hover: #2a2a2a;
+  --bg-active: #3a3a3a;
+  --board-canvas-bg: #121212;
+
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #808080;
+  --text-inverse: #1a1a1a;
+
+  --border-color: #404040;
+  --border-color-hover: #505050;
+  --border-color-light: #353535;
+  --border-light: #353535;
+  --border-dark: #505050;
+  --app-border-color: #505050;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+  --success-color: #73d13d;
+  --warning-color: #ffc53d;
+  --error-color: #ff7875;
+  --info-color: #69c0ff;
+
+  --titlebar-bg: #252525;
+  --titlebar-text: #e0e0e0;
+  --sidebar-bg: #1f1f1f;
+  --sidebar-text: #e0e0e0;
+  --sidebar-border: #333333;
+
+  --editor-bg: #1a1a1a;
+  --editor-text: #e0e0e0;
+  --editor-border: #404040;
+
+  --card-bg: #252525;
+  --card-border: #333333;
+  --card-hover: #2f2f2f;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: rgba(0, 0, 0, 0.5);
+
+  --btn-primary-bg: #5ba8ff;
+  --btn-primary-text: #1a1a1a;
+  --btn-secondary-bg: #333333;
+  --btn-secondary-text: #e0e0e0;
+  --btn-hover-bg: #404040;
+
+  --menu-bg: #2a2a2a;
+  --menu-border: #404040;
+  --menu-hover: #353535;
+
+  --input-bg: #1f1f1f;
+  --input-border: #505050;
+  --input-text: #e0e0e0;
+  --input-placeholder: #808080;
+
+  --scrollbar-thumb: #505050;
+  --scrollbar-thumb-hover: #606060;
+}

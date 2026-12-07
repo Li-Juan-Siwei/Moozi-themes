@@ -1,0 +1,13 @@
+{
+  "name": "我的主题",
+  "version": "1.0.0",
+  "description": "一句话说明配色风格。",
+  "author": "Your Name",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M3.6 5.2 1.2 3.6a.5.5 0 0 0-.8.4v8a.5.5 0 0 0 .8.4l2.4-1.6a4.2 4.2 0 0 1 0-5.6zm8.8 0a4.2 4.2 0 0 1 0 5.6l2.4 1.6a.5.5 0 0 0 .8-.4V4a.5.5 0 0 0-.8-.4zM8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z\"/></svg>",
+  "category": "theme",
+  "modes": ["light", "dark"],
+  "preview": {
+    "light": { "bg": "#ffffff", "text": "#333333", "primary": "#4a9eff" },
+    "dark": { "bg": "#1a1a1a", "text": "#e0e0e0", "primary": "#5ba8ff" }
+  }
+}
