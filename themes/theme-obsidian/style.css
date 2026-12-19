@@ -14,6 +14,7 @@
   --bg-tertiary: #1c1c1c;
   --bg-hover: #161616;
   --bg-active: #242424;
+  --board-canvas-bg: #000000;
 
   /* 文字颜色 */
   --text-primary: #e8e8e8;
@@ -43,6 +44,9 @@
   /* 标题栏 */
   --titlebar-bg: #101010;
   --titlebar-text: #e8e8e8;
+  --titlebar-btn-hover-bg: rgba(255, 255, 255, 0.06);
+  --titlebar-btn-active-bg: #242424;
+  --titlebar-btn-active-text: #ffffff;
 
   /* 侧边栏 */
   --sidebar-bg: #080808;
@@ -56,6 +60,8 @@
 
   /* 卡片 */
   --card-bg: #101010;
+  --card-preview-bg: #0a0a0a;
+  --card-preview-border: #1a1a1a;
   --card-border: #262626;
   --card-hover: #161616;
   --card-shadow: rgba(0, 0, 0, 0.5);
