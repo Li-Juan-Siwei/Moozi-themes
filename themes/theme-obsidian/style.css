@@ -1,6 +1,9 @@
 /* ========== 曜石黑（仅深色） ========== */
 /* 选中该主题后 html 元素会带上 data-theme-skin="theme-obsidian" */
 /* 本主题只提供深色变体，仅在 data-theme="dark" 时生效 */
+/* 底色不能取纯黑：卡片弹窗与遮罩后的主面板都使用 --bg-primary，
+   若为 #000000，遮罩（rgba 黑）叠上去仍是纯黑，弹窗与背景就分不出来。
+   纯黑只留给白板画布，界面各层逐级抬升（主背景 < 标题栏/卡片 < 次级容器）。 */
 
 [data-theme-skin="theme-obsidian"][data-theme="dark"] {
   /* 主色调 */
@@ -9,85 +12,85 @@
   --primary-light: #3d2f12;
 
   /* 背景色 */
-  --bg-primary: #000000;
-  --bg-secondary: #101010;
-  --bg-tertiary: #1c1c1c;
-  --bg-hover: #161616;
-  --bg-active: #242424;
+  --bg-primary: #101010;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #262626;
+  --bg-hover: #202020;
+  --bg-active: #2e2e2e;
   --board-canvas-bg: #000000;
 
   /* 文字颜色 */
-  --text-primary: #e8e8e8;
-  --text-secondary: #a8a8a8;
-  --text-tertiary: #6e6e6e;
+  --text-primary: #ededed;
+  --text-secondary: #adadad;
+  --text-tertiary: #757575;
   --text-inverse: #000000;
 
   /* 边框颜色 */
-  --border-color: #262626;
-  --border-color-hover: #363636;
-  --border-color-light: #1c1c1c;
-  --border-light: #1c1c1c;
-  --border-dark: #363636;
-  --app-border-color: #363636;
+  --border-color: #2c2c2c;
+  --border-color-hover: #3f3f3f;
+  --border-color-light: #222222;
+  --border-light: #222222;
+  --border-dark: #3f3f3f;
+  --app-border-color: #3f3f3f;
 
   /* 阴影 */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.75);
 
-  /* 功能色（纯黑下保持高亮） */
+  /* 功能色（深黑下保持高亮） */
   --success-color: #4ade80;
   --warning-color: #fbbf24;
   --error-color: #f87171;
   --info-color: #60a5fa;
 
   /* 标题栏 */
-  --titlebar-bg: #101010;
-  --titlebar-text: #e8e8e8;
-  --titlebar-btn-hover-bg: rgba(255, 255, 255, 0.06);
-  --titlebar-btn-active-bg: #242424;
+  --titlebar-bg: #161616;
+  --titlebar-text: #ededed;
+  --titlebar-btn-hover-bg: rgba(255, 255, 255, 0.07);
+  --titlebar-btn-active-bg: #2e2e2e;
   --titlebar-btn-active-text: #ffffff;
 
   /* 侧边栏 */
-  --sidebar-bg: #080808;
-  --sidebar-text: #e8e8e8;
-  --sidebar-border: #262626;
+  --sidebar-bg: #0b0b0b;
+  --sidebar-text: #ededed;
+  --sidebar-border: #2c2c2c;
 
   /* 编辑器 */
-  --editor-bg: #000000;
-  --editor-text: #e8e8e8;
-  --editor-border: #262626;
+  --editor-bg: #101010;
+  --editor-text: #ededed;
+  --editor-border: #2c2c2c;
 
   /* 卡片 */
-  --card-bg: #101010;
-  --card-preview-bg: #0a0a0a;
-  --card-preview-border: #1a1a1a;
-  --card-border: #262626;
-  --card-hover: #161616;
-  --card-shadow: rgba(0, 0, 0, 0.5);
-  --card-shadow-hover: rgba(0, 0, 0, 0.65);
+  --card-bg: #1a1a1a;
+  --card-preview-bg: #161616;
+  --card-preview-border: #242424;
+  --card-border: #2c2c2c;
+  --card-hover: #222222;
+  --card-shadow: rgba(0, 0, 0, 0.55);
+  --card-shadow-hover: rgba(0, 0, 0, 0.7);
 
   /* 按钮 */
   --btn-primary-bg: #f0b23e;
   --btn-primary-text: #000000;
-  --btn-secondary-bg: #1c1c1c;
-  --btn-secondary-text: #e8e8e8;
-  --btn-hover-bg: #262626;
+  --btn-secondary-bg: #262626;
+  --btn-secondary-text: #ededed;
+  --btn-hover-bg: #323232;
 
   /* 菜单/下拉框 */
-  --menu-bg: #101010;
-  --menu-border: #262626;
-  --menu-hover: #1c1c1c;
+  --menu-bg: #1a1a1a;
+  --menu-border: #2c2c2c;
+  --menu-hover: #262626;
 
   /* 输入框 */
-  --input-bg: #0a0a0a;
-  --input-border: #363636;
-  --input-text: #e8e8e8;
-  --input-placeholder: #6e6e6e;
+  --input-bg: #161616;
+  --input-border: #3f3f3f;
+  --input-text: #ededed;
+  --input-placeholder: #757575;
 
   /* 看板 */
-  --kanban-column-bg: #0d0d0d;
-  --kanban-card-bg: #161616;
+  --kanban-column-bg: #141414;
+  --kanban-card-bg: #1e1e1e;
   --kanban-header-red: #381f22;
   --kanban-header-purple: #2b2440;
   --kanban-header-pink: #381f2b;
@@ -95,6 +98,6 @@
   --kanban-header-green: #1f3524;
 
   /* 滚动条 */
-  --scrollbar-thumb: #363636;
-  --scrollbar-thumb-hover: #4a4a4a;
+  --scrollbar-thumb: #3f3f3f;
+  --scrollbar-thumb-hover: #545454;
 }
